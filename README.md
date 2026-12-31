@@ -1,6 +1,6 @@
 # Jazz Roots
 
-A jazz harmony practice app with a backing band. Pick a root-motion pattern, a key, a tempo and a feel, and play along through all twelve keys.
+A jazz harmony practice app with a backing band. Pick a song form (blues, rhythm changes, modal AABA) or a root-motion pattern, a key, a tempo and a feel, and play along through all twelve keys.
 
 It is a plain web app with no build step. `index.html` holds the whole app, and the two `samples-*.js` files hold the recordings.
 

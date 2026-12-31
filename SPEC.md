@@ -19,6 +19,7 @@ Priorities, unchanged from the iOS spec:
 
 | Area | Behavior |
 |---|---|
+| Song forms | Basic blues, jazz blues, minor blues, Bird blues, rhythm changes, modal AABA. Each opens in its usual key and has its own setting for choruses before a key change (starts on Stay) |
 | Patterns | 15 patterns in 5 groups, each with two directions |
 | Chord color | Basic 7ths, Standard, Altered |
 | Keys | 12, ordered by 4ths, half steps up or down, whole steps, minor 3rds, or random |
@@ -68,8 +69,11 @@ Phrases are drawn from a set for each energy level, never the same one twice in 
 ### Pedal
 Notes ring past their written length and fade slowly. The Sustain slider sets how long. Bossa plays drier, and Afro-Cuban nearly dry.
 
+### Song forms
+Charts are written as text in `FORMS`, bars separated by |. Two chords in a bar get two beats each (two and one in waltz). Drums fill at the end of every section. When a chord lasts several bars, a walking bass may start the later bars on the 3rd or 5th, and the piano sometimes changes inversion. Minor forms use C♯, F♯ and G♯ in place of D♭, G♭ and A♭.
+
 ### Chorus shape
-Build runs over 32 bars in four sections: one energy level down (swing starts in two-feel), then two at the chosen level, then one level up. Loudness rises with it.
+Build has four stages. Patterns take 32 bars, a blues takes four choruses, and a 32-bar form takes two: one energy level down (swing starts in two-feel), then two at the chosen level, then one level up. Loudness rises with it.
 
 ### Time
 Upbeats are swung as triplets up to 150 BPM, then straighten gradually. Each player has a few milliseconds of looseness in the full band. The simpler steps play exactly on the beat.
@@ -78,6 +82,7 @@ Upbeats are swung as triplets up to 150 BPM, then straighten gradually. Each pla
 
 The app is in labeled sections: 1 Patterns, 2 Harmony, 3 Rhythm, 4 Sound, 5 Transport, 6 Interface.
 
+- To add a song form, copy an entry in `FORMS`. New chord names go in `CHORD`.
 - To add a pattern, copy an entry in `PATTERNS`. Chords are `[semitones above key, roman numeral, basic, standard, altered]`.
 - To add a chord quality, add a row to `Q`.
 - Piano phrases are in `PHRASES` and `BOSSA`, ride patterns in `RIDE`, snare in `SNARE`, fills in `FILLS`. Other feels: `BALLAD`, `WALTZ`, `SHUF`, `MONTUNO`, `CLAVE`, `CASCARA`.
@@ -98,6 +103,7 @@ The app is in labeled sections: 1 Patterns, 2 Harmony, 3 Rhythm, 4 Sound, 5 Tran
 | **V6 web** | Dec 30, 2026 | Sustain pedal, new double bass, brushes, four more feels, 32-bar chorus shape, cleaner output stage |
 | **V6.1 web** | Dec 30, 2026 | Rhodes rebuilt: correct loudness layers, no vibrato, two tones |
 | **V6.2 web** | Dec 30, 2026 | One Rhodes (the brighter one). Home Screen app: icon, full screen, offline, screen stays on while playing. Moved to GitHub |
+| **V7 web** | Dec 31, 2026 | Six song forms with lead-sheet charts. Play and tempo stay pinned to the bottom of the screen |
 
 ### V6.1 Rhodes fix
 - The recording numbers its layers from hardest (1) to softest (5). V5 and V6 had them reversed, so gentle playing triggered a barky, Wurlitzer-like strike. V6.2 plays 4 for soft notes and 3 for louder ones.
@@ -140,6 +146,6 @@ Credits are in the app footer and must stay there.
 1. Balance the mix by ear, feel by feel. Check the brush stirs and the Afro-Cuban percussion first.
 2. Louder, brighter piano recordings for driving sections. There are two loudness levels now.
 3. Ride cymbal detail: more takes, bell accents.
-4. Custom progressions and full song forms (AABA, 12-bar blues), so the chorus shape can follow the form.
+4. Custom progressions.
 5. Endings: a proper last chord instead of a hard stop.
 6. Review the remaining song references from V3.
