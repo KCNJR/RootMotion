@@ -61,11 +61,12 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border:0;border-radiu
 #chart .sym{font-size:clamp(32px,4.7vw,52px);white-space:nowrap}
 .sym small{font-size:.58em;font-weight:500;margin-left:.04em}.sym sup{font-size:.4em;font-weight:600;line-height:0;vertical-align:1em;margin-left:.12em}
 #chart .on{background:var(--lamp);border-color:var(--lamp);color:var(--on);box-shadow:0 0 54px 4px #f0b78c66}#chart .on .rn{color:#5a3322}
-.trans{display:grid;grid-template-columns:auto auto minmax(0,1fr) auto;gap:20px;align-items:center;position:sticky;bottom:0;z-index:3;padding-block:12px}
+.trans{display:flex;gap:20px;align-items:center;position:sticky;bottom:0;z-index:3;padding-block:12px}
 .isform .trans{background:#151110;box-shadow:0 -14px 18px #151110,-100vw 0 #151110,100vw 0 #151110}
 .isform .pick{grid-template-columns:minmax(0,1fr) auto}
 #play{height:52px;min-width:122px;border:1px solid var(--lamp);border-radius:26px;background:var(--lamp);color:var(--on);font-weight:700;font-size:18px}.live #play{background:none;color:var(--lamp)}
-#beats{display:flex;gap:10px}#beats i{width:11px;height:11px;border-radius:50%;background:#efe5da38}#beats i[hidden]{display:none}#beats i.on{background:var(--lamp);box-shadow:0 0 14px 3px #f0b78c80}
+#end{height:52px;min-width:92px;padding:0 16px;border:1px solid #efe5da66;border-radius:26px;background:none;font-weight:600;font-size:17px}#end[aria-pressed=true]{background:#f0b78c24;border-color:var(--lamp);color:var(--lamp)}
+#bpm{flex:1}#beats{display:flex;gap:10px}#beats i{width:11px;height:11px;border-radius:50%;background:#efe5da38}#beats i[hidden]{display:none}#beats i.on{background:var(--lamp);box-shadow:0 0 14px 3px #f0b78c80}
 #bpmv{font-variant-numeric:tabular-nums;font-weight:600;font-size:18px;white-space:nowrap}
 #kb{display:block;width:100%;height:auto;margin-top:22px;border-top:3px solid #6d2a2c}
 #sounding{display:flex;flex-wrap:wrap;gap:4px 24px;margin-top:10px;color:#cbb8aa;min-height:24px}#sounding b{font-weight:600;color:var(--lamp)}#sounding .lo b{color:var(--blue)}
@@ -82,9 +83,10 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border:0;border-radiu
  #chart.form{grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin:20px 0 14px}#chart.form button{min-height:53px;padding:4px 7px}#chart.form .rn{display:none}
  #chart.form h3{font-size:18px;margin-top:4px}#chart.form .sym{font-size:21px}#chart.form .two{flex-direction:column;gap:2px;justify-content:center}#chart.form .two .ch{flex:none}#chart.form .two .sym{font-size:18px}
  .isform #roman{display:none}
- .trans{grid-template:"play beats val" auto "play tempo tempo" auto / auto 1fr auto;gap:0 16px;margin-inline:calc(-1*max(5vw,16px));padding:10px max(5vw,16px) calc(8px + env(safe-area-inset-bottom,0px));background:#151110;box-shadow:0 -12px 16px #151110}
+ .trans{display:grid;grid-template:"play beats val" auto "play tempo tempo" auto / auto 1fr auto;gap:0 16px;margin-inline:calc(-1*max(5vw,16px));padding:10px max(5vw,16px) calc(8px + env(safe-area-inset-bottom,0px));background:#151110;box-shadow:0 -12px 16px #151110}
  .isform .trans{box-shadow:0 -12px 16px #151110}
- #play{grid-area:play;min-width:104px}#beats{grid-area:beats;align-self:end}#bpmv{grid-area:val;font-size:16px}#bpm{grid-area:tempo;height:38px}}
+ .live .trans{grid-template:"play end beats val" auto "play end tempo tempo" auto / auto auto 1fr auto;column-gap:10px}
+ #play{grid-area:play;min-width:104px}.live #play{min-width:84px}#end{grid-area:end;min-width:80px;padding:0 10px;font-size:16px}#beats{grid-area:beats;align-self:end}#bpmv{grid-area:val;font-size:16px}#bpm{grid-area:tempo;height:38px}}
 </style>
 <header class="band stage" id="top"><div class="smoke"></div><div class="smoke"></div><div class="in">
   <div class="top"><h1>Jazz Roots</h1><span id="where"></span></div>
@@ -97,6 +99,7 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border:0;border-radiu
   <div id="chart"></div>
   <div class="trans">
     <button id="play">Play</button>
+    <button id="end" hidden title="Finish the chorus and end on a last chord">End</button>
     <div id="beats" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
     <input type="range" id="bpm" min="50" max="240" aria-label="Tempo"><span id="bpmv"></span>
   </div>
@@ -176,7 +179,7 @@ footer{color:var(--soft);font-size:15px;padding-top:0!important;padding-bottom:c
 <section class="band"><div class="in"><h2 class="t">Forms and patterns</h2><div id="lib"></div></div></section>
 </main>
 <footer class="band"><div class="in">
-<p>Space plays and stops. Left and right arrows change key. Click a chord to hear it.</p>
+<p>Space plays and stops, and E finishes with an ending. Left and right arrows change key. Click a chord to hear it.</p>
 <p>Recordings, trimmed, retuned and equalized for this app: <a href="https://github.com/sfzinstruments/SalamanderGrandPiano">Salamander Grand Piano</a> by Alexander Holm (CC BY 3.0), <a href="https://github.com/sfzinstruments/jlearman.jRhodes3d">jRhodes3d</a> by Jeff Learman (CC BY 4.0), <a href="https://github.com/sfzinstruments/dsmolken.double-bass">1958 Rubner double bass</a> by D. Smolken, <a href="https://github.com/sfzinstruments/virtuosity_drums">Virtuosity Drums</a>, <a href="https://github.com/sfzinstruments/karoryfer.swirly-drums">Swirly Drums</a> brushes and <a href="https://github.com/sgossner/VCSL">VCSL</a> percussion (all public domain, CC0).</p>
 </div></footer>
 
@@ -585,7 +588,7 @@ function beatEvents(o,mem){
   else{
     for(let [tk,dur,vel] of mem.comp){
       if(Math.floor(tk/3)!==barBeat||(tk===0&&mem.early))continue;      // skip a downbeat that was already played early
-      let n=mem.v; const up=tk%3>=1.5;
+      let n=mem.v; const up=tk%3>=1.5; if(o.close&&up&&beat===len-1)continue;      // don't jump the gun on the last chord
       if(beat===len-1&&up)n=mem.push=voice(next,mem.v);                  // an upbeat before a change takes the next chord
       else if(energy&&beat>0&&len>2&&feel!=='afro'&&rnd()<.15*energy)n=mem.v=voice(ch,mem.v.map(m=>m+pickOne([-4,4])));   // answer with another inversion
       if(feel==='afro'&&energy&&tk%3&&tk<10&&n===mem.v)n=[n[0],n[n.length-1]];   // montuno: full chords answered by the outer notes
@@ -602,6 +605,23 @@ function beatEvents(o,mem){
   if(stage===3){const two=bpb===3?barBeat===1:barBeat%2;ev.push({i:'ride',tick:0,vel:two?.95:.75});if(two)ev.push({i:'pedal',tick:0,vel:.8})}
   if(full)mem.drums.forEach(([t,i,v])=>{if(Math.floor(t/3)===barBeat)ev.push({i,tick:t-base,vel:v,dur:3})});
   if(o.dyn)ev.forEach(e=>e.vel=Math.min(1.05,e.vel*o.dyn));
+  return ev;
+}
+/* The ending: the last bar slows by this much (feel by feel), then everyone lands on the home chord together. */
+const SLOW={ballad:.4,waltz:.12,two:.1,bossa:.08};
+// The home chord of a chart: its own I chord if it has one, dressed for a last chord
+function homeChord(p,dir,key,tier){
+  const c=p[dir].chords.find(c=>c[0]===0), t=c?Q[c[2]]:Q.maj7, kind=t[3]===MI?'min':t[2].includes(11)||t[2].includes(9)?'maj':'dom';
+  return {root:key,bass:key,q:{maj:['maj7','6/9','maj7#11'],dom:['7','13','7#9'],min:['m7','m6','m(maj7)']}[kind][tier]};
+}
+function endingEvents({ch,stage,feel,brushes,beat},mem){
+  const T=s=>s*3/beat, hit=feel==='afro', soft=feel==='ballad', ev=[]; let v=triad(ch);       // T turns seconds into ticks
+  if(stage){const iv=Q[ch.q][2];let lo=50;while(mod(lo)!==mod(ch.root+iv[0]))lo++;v=iv.map(i=>lo+i-iv[0]);          // wide and open: 3rd, 7th or 6th, then the color note
+    const top=v[v.length-1];let m=top+3;while(mod(m)!==mod(ch.root+7))m++;if(m<=77)v=[...v,m]}                 // and a 5th on top where it fits
+  mem.v=v; ev.push({i:stage?'piano':'organ',n:v,tick:0,dur:T(hit?.25:2.6),vel:soft?.62:hit?.95:.8,sus:hit?.1:1,roll:hit?0:soft?.085:.028});
+  if(stage>=2){let m=28;while(mod(m)!==ch.bass)m++;ev.push({i:'bass',n:[m],tick:0,dur:T(hit?.4:3),vel:soft?.85:.97})}
+  if(stage===3)ev.push({i:'ride',tick:0,vel:.9});
+  if(stage===4)(hit?[['sizzle',.6],['kick',.9],['conga',1],['tumba',1],['cowbell',.8]]:soft?[[brushes?'bride':'sizzle',.45],['kick',.3]]:[['sizzle',.75],['kick',.7],[brushes?'brush':'snare',.45]]).forEach(([i,vel])=>ev.push({i,tick:0,vel}));
   return ev;
 }
 // Where a tick falls inside the beat (0 to 1). Swung upbeats straighten a little as the tempo rises, as real drummers do.
@@ -705,7 +725,7 @@ class Band{
   // beat: seconds per beat; human: 0 for exact timing, 1 for a natural amount of looseness
   play(ev,t,beat,bpm=120,human=0){
     let at=t+place(ev.tick||0,bpm)*beat; const dur=(ev.dur||0)*beat/3, j=(a,b)=>human*(a+rnd()*(b-a))/1000;
-    if(ev.i==='piano'||ev.i==='organ'){at+=j(3,14);const pd=(ev.sus??1)*(this.opt.sus??55)/100;this.cut('chord',at,.05+.3*pd);this.live.chord=ev.n.map((m,k)=>this[ev.i](m,at+j(0,7)+human*k*.002,dur,Math.min(1,ev.vel*(1+human*(rnd()-.5)*.14)),ev.sus))}
+    if(ev.i==='piano'||ev.i==='organ'){at+=j(3,14);const pd=(ev.sus??1)*(this.opt.sus??55)/100;this.cut('chord',at,.05+.3*pd);this.live.chord=ev.n.map((m,k)=>this[ev.i](m,at+j(0,7)+human*k*.002+k*(ev.roll||0),dur,Math.min(1,ev.vel*(1+human*(rnd()-.5)*.14)),ev.sus))}
     else if(ev.i==='bass'){at+=j(-2,6);this.cut('low',at,.05);this.live.low=ev.n.map(m=>this.upright(m,at,dur,ev.vel*(1+human*(rnd()-.5)*.1)))}
     else if(ev.i==='stir')this.stir(at,dur,ev.vel);
     else this.drum(ev.i,at+(ev.i==='ride'?j(0,4):j(0,8)),ev.vel);
@@ -739,7 +759,7 @@ const pat=()=>PATTERNS.find(p=>p.id===S.pattern), keyAt=i=>S.order[((i%12)+12)%1
    return {...c,bar:l?l.bar:i,len:!l?chordLen():bpb()===4?l.beats:l.beats===4?3:l.half?1:2}})}, timesThrough=()=>pat().form?S.fpasses:S.passes;
 
 /* ---------- 5 TRANSPORT ---------- */
-let ctx=null,band=null,playing=false,T=0,pos=null,mem={},queue=[],shown={c:0,beat:-1},ticker=null;
+let ctx=null,band=null,playing=false,T=0,pos=null,mem={},queue=[],shown={c:0,beat:-1},ticker=null,ending=false;
 function audio(){
   if(!ctx){ctx=new (window.AudioContext||window.webkitAudioContext)({latencyHint:'interactive'});band=new Band(ctx,S);
     try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}}   // lets an iPhone play with its silent switch on
@@ -748,23 +768,36 @@ function audio(){
 const fresh=(at=S.at,c=0,count=0,arc=0,chorus=0)=>({at,pass:0,c,b:0,total:0,count,arc,chorus});
 const newBar=()=>{mem.comp=null;mem.early=null;mem.line=null};
 function scheduleBeat(){
-  const len=60/S.bpm;
+  let len=60/S.bpm;
+  if(pos.final)return finale(len);
   if(pos.count){const n=bpb()-pos.count;band.play({i:'stick',vel:n?.7:1},T,len);queue.push({t:T,beat:n,count:true});pos.count--;T+=len;return}
   const list=chords(keyAt(pos.at)); if(pos.c>=list.length)pos.c=0;
   const n={...pos,c:pos.c+1};
   const p=pat(),times=timesThrough();
-  if(n.c>=list.length){n.c=0;n.pass++;n.chorus++;if(times&&n.pass>=times){n.pass=0;n.at=(n.at+1)%12}}
-  const bar=bpb(),ch=list[pos.c],cl=ch.len,next=chords(keyAt(n.at))[n.c],barBeat=pos.total%bar,left=list.slice(pos.c).reduce((t,c)=>t+c.len,0)-pos.b;
+  const bar=bpb(),ch=list[pos.c],cl=ch.len,barBeat=pos.total%bar,left=list.slice(pos.c).reduce((t,c)=>t+c.len,0)-pos.b;
+  // End was pressed: this is the last time through. A short pattern that is already in its last chord goes around once more
+  if(!ending)pos.last=false; else if(!pos.last&&(p.form||left>Math.max(bar,cl)))pos.last=true;
+  n.last=pos.last; const close=pos.last&&n.c>=list.length;                               // the next chord is the final one
+  if(n.c>=list.length){n.c=0;if(pos.last)n.final=true;else{n.pass++;n.chorus++;if(times&&n.pass>=times){n.pass=0;n.at=(n.at+1)%12}}}
+  const next=close?homeChord(p,S.dir,keyAt(pos.at),S.tier):chords(keyAt(n.at))[n.c];
+  if(pos.last&&left<=bar)len*=1+(SLOW[S.feel]||0)*(bar-left+1)/bar;
   // Building goes through four stages: easy, settled, full, driving. Patterns take 32 bars, a blues four choruses, a 32-bar form two
   const build=S.shape==='build',a=pos.arc%32,sec=!p.form?a>>3:p.bars<=16?pos.chorus%4:pos.chorus%2*2+(ch.bar>=p.bars/2?1:0), energy=build?Math.max(0,Math.min(2,S.energy+[-1,0,0,1][sec])):S.energy;
-  const fill=p.form?p.ends.includes(ch.bar):(left<=bar&&(times?pos.pass===times-1:pos.pass%2===1))||(build&&a%8===7);   // last bar before a new key or section
+  const fill=pos.last&&left<=bar||p.form&&p.ends.includes(ch.bar)||!p.form&&(left<=bar&&(times?pos.pass===times-1:pos.pass%2===1)||build&&a%8===7);   // last bar before a new key or section
   const brushes=S.hands==='brushes'||(S.hands==='auto'&&S.feel==='ballad');
-  const ev=beatEvents({ch,next,beat:pos.b,len:cl,bar:Math.floor(pos.total/bar),barBeat,bpb:bar,stage:S.stage,comp:S.comp,feel:S.feel,energy,fill,brushes,
+  const ev=beatEvents({ch,next,beat:pos.b,len:cl,bar:Math.floor(pos.total/bar),barBeat,bpb:bar,stage:S.stage,comp:S.comp,feel:S.feel,energy,fill,brushes,close,
     low:build&&sec===0&&S.energy<2,dyn:S.stage===4?(build?[.84,.93,1,1.06][sec]:1):0},mem);
   ev.forEach(e=>band.play(e,T,len,S.bpm,S.stage===4?1:0));
-  queue.push({t:T,beat:barBeat,at:pos.at,c:pos.c,v:mem.v,low:ev.find(e=>e.i==='bass')?.n[0]||(S.stage>1&&shown.low),where:p.form?`Chorus ${pos.chorus+1}, bar ${ch.bar+1} of ${p.bars}`:build&&S.stage===4?`Key ${pos.at+1} of 12, bar ${a+1} of 32`:''});
+  queue.push({t:T,beat:barBeat,at:pos.at,c:pos.c,v:mem.v,low:ev.find(e=>e.i==='bass')?.n[0]||(S.stage>1&&shown.low),where:pos.last&&!p.form?'Last time through':p.form?`${pos.last?'Last chorus':'Chorus '+(pos.chorus+1)}, bar ${ch.bar+1} of ${p.bars}`:build&&S.stage===4?`Key ${pos.at+1} of 12, bar ${a+1} of 32`:''});
   const total=pos.total+1,arc=pos.arc+(barBeat===bar-1?1:0); if(pos.b+1>=cl)pos={...n,b:0,total,arc};else pos={...pos,b:pos.b+1,total,arc};
   T+=len;
+}
+// The last chord: everyone together, let it ring, then stop
+function finale(len){
+  const p=pat(),k=keyAt(pos.at),ch=homeChord(p,S.dir,k,S.tier),brushes=S.hands==='brushes'||(S.hands==='auto'&&S.feel==='ballad');
+  const ev=endingEvents({ch,stage:S.stage,feel:S.feel,brushes,beat:len},mem); ev.forEach(e=>band.play(e,T,len,S.bpm,S.stage===4?1:0));
+  queue.push({t:T,beat:0,at:pos.at,c:chords(k).findIndex(c=>c.root===ch.root),v:mem.v,low:ev.find(e=>e.i==='bass')?.n[0],where:'Last chord'},{t:T+(S.feel==='afro'?1.8:5.5),done:true});
+  T=Infinity;
 }
 function pump(){if(!playing)return;if(T<ctx.currentTime-.3)T=ctx.currentTime+.05;while(T<ctx.currentTime+.18)scheduleBeat()}
 function startTicker(){ // a worker keeps time even when the tab is in the background
@@ -772,12 +805,13 @@ function startTicker(){ // a worker keeps time even when the tab is in the backg
   try{const w=new Worker(URL.createObjectURL(new Blob(['setInterval(()=>postMessage(0),30)'],{type:'text/javascript'})));w.onmessage=pump;w.onerror=()=>{w.terminate();if(playing)plain()};ticker=()=>w.terminate()}
   catch(e){plain()}
 }
-function play(){audio();band.silence(ctx.currentTime);playing=true;mem={};queue=[];pos=fresh(S.at,0,S.count?bpb():0);T=ctx.currentTime+.08;startTicker();pump();requestAnimationFrame(follow);drawPlay()}
-function stop(){playing=false;if(ticker)ticker();ticker=null;band.silence(ctx.currentTime);queue=[];shown={c:0,beat:-1};drawPlay();draw()}
-function jump(c=0,top){shown={c,beat:-1};if(playing){pos=fresh(S.at,c,Math.min(pos.count,bpb()),top?0:pos.arc,top?0:pos.chorus);mem={};band.cut('chord',T);queue=queue.filter(q=>q.count)}}
+function play(){ending=false;audio();band.silence(ctx.currentTime);playing=true;mem={};queue=[];pos=fresh(S.at,0,S.count?bpb():0);T=ctx.currentTime+.08;startTicker();pump();requestAnimationFrame(follow);drawPlay()}
+function stop(){playing=ending=false;if(ticker)ticker();ticker=null;band.silence(ctx.currentTime);queue=[];shown={c:0,beat:-1};drawPlay();draw()}
+function jump(c=0,top){if(playing&&pos.final)stop();if(top)ending=false;shown={c,beat:-1};if(playing){pos=fresh(S.at,c,Math.min(pos.count,bpb()),top?0:pos.arc,top?0:pos.chorus);mem={};band.cut('chord',T);queue=queue.filter(q=>q.count)}}
 function follow(){
   if(!playing)return;const now=ctx.currentTime-(ctx.outputLatency||0);let q;
   while(queue.length&&queue[0].t<=now)q=queue.shift();
+  if(q?.done){stop();return}
   if(q){const moved=q.at!==undefined&&q.at!==S.at;shown=q.count?{c:0,beat:q.beat,count:true}:q;if(moved){S.at=q.at;save();draw()}else drawNow()}
   requestAnimationFrame(follow);
 }
@@ -822,7 +856,7 @@ function drawNow(){
 // Keep the phone's screen on while the band plays
 let awake=null;async function wake(on){try{if(on&&!awake){awake=await navigator.wakeLock.request('screen');awake.addEventListener('release',()=>{awake=null});if(!playing)awake?.release()}else if(!on)awake?.release()}catch(e){}}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&playing){ctx.resume();wake(true)}});
-function drawPlay(){wake(playing);$('play').textContent=playing?'Stop':'Play';$('top').classList.toggle('live',playing)}
+function drawPlay(){wake(playing);$('play').textContent=playing?'Stop':'Play';$('end').hidden=!playing;$('end').textContent=ending?'Ending':'End';$('end').setAttribute('aria-pressed',ending);$('top').classList.toggle('live',playing)}
 let loaded='Loading recordings. The synth plays until they’re ready.';
 function draw(){
   const p=pat(),v=p[S.dir],L=chords(),n=L.length;
@@ -850,7 +884,9 @@ const goKey=d=>change(()=>{S.at=((S.at+d)%12+12)%12;jump()});
 // a song form opens in the key it is usually called in
 const setPattern=id=>change(()=>{S.pattern=id;const p=pat();if(p.form){S.order=makeOrder(p.home,S.cycle);S.at=0}jump(0,true)});
 $('play').onclick=()=>playing?stop():play();
-$('prev').onclick=()=>goKey(-1);$('next').onclick=()=>goKey(1);
+// End plays out the chorus and lands on a last chord. A second press changes your mind
+const toggleEnd=()=>{if(playing&&!pos.final){ending=!ending;drawPlay()}};
+$('end').onclick=toggleEnd;$('prev').onclick=()=>goKey(-1);$('next').onclick=()=>goKey(1);
 $('pattern').onchange=e=>setPattern(e.target.value);
 $('key').onchange=e=>change(()=>{S.order=makeOrder(+e.target.value,S.cycle);S.at=0;jump()});
 $('cycle').onchange=e=>change(()=>{S.cycle=e.target.value;S.order=makeOrder(keyAt(S.at),S.cycle);S.at=0;jump()});
@@ -869,6 +905,7 @@ document.addEventListener('click',e=>{if(e.detail)e.target.closest('button')?.bl
 document.addEventListener('keydown',e=>{
   if(e.metaKey||e.ctrlKey||e.altKey||e.target.closest('select,input'))return;
   if(e.code==='Space'&&!e.target.closest('button,a')){e.preventDefault();if(!e.repeat)playing?stop():play()}
+  else if(e.code==='KeyE'&&!e.repeat)toggleEnd();
   else if(e.code==='ArrowRight'){e.preventDefault();goKey(1)}else if(e.code==='ArrowLeft'){e.preventDefault();goKey(-1)}});
 draw();
 

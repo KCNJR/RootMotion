@@ -35,7 +35,8 @@ Priorities, unchanged from the iOS spec:
 | Transport | 50 to 240 BPM, 2, 4 or 8 beats per chord (3 or 6 in waltz), optional count-in |
 | Display | Chord cards, beat dots, lit keyboard with note names, twelve-key sheet, roman numerals |
 | Mixer | Sustain, piano, bass, drums and room (reverb) |
-| Shortcuts | Space plays and stops, left and right arrows change key, click a chord to hear it |
+| Ending | End finishes the chorus and lands on a last chord. Press it again to cancel. Stop is still immediate |
+| Shortcuts | Space plays and stops, E ends, left and right arrows change key, click a chord to hear it |
 
 Settings are remembered in the browser.
 
@@ -75,6 +76,9 @@ Charts are written as text in `FORMS`, bars separated by |. Two chords in a bar 
 ### Chorus shape
 Build has four stages. Patterns take 32 bars, a blues takes four choruses, and a 32-bar form takes two: one energy level down (swing starts in two-feel), then two at the chosen level, then one level up. Loudness rises with it.
 
+### Ending
+After End, the current time through becomes the last. The last bar has a fill and slows down for some feels: ballad most, then waltz, two-feel and bossa. Then the band lands together on the I chord in an open voicing (6/9, 13 or m6 at Standard color), rolled slowly for ballads, and rings for about 5 seconds. Afro-Cuban ends on one short hit. A short pattern already on its last chord goes around once more first. Speeds are in `SLOW`, and the last chord is in `endingEvents()`.
+
 ### Time
 Upbeats are swung as triplets up to 150 BPM, then straighten gradually. Each player has a few milliseconds of looseness in the full band. The simpler steps play exactly on the beat.
 
@@ -104,6 +108,7 @@ The app is in labeled sections: 1 Patterns, 2 Harmony, 3 Rhythm, 4 Sound, 5 Tran
 | **V6.1 web** | Dec 30, 2026 | Rhodes rebuilt: correct loudness layers, no vibrato, two tones |
 | **V6.2 web** | Dec 30, 2026 | One Rhodes (the brighter one). Home Screen app: icon, full screen, offline, screen stays on while playing. Moved to GitHub |
 | **V7 web** | Dec 31, 2026 | Six song forms with lead-sheet charts. Play and tempo stay pinned to the bottom of the screen |
+| **V7.1 web** | Dec 31, 2026 | End button and proper endings |
 
 ### V6.1 Rhodes fix
 - The recording numbers its layers from hardest (1) to softest (5). V5 and V6 had them reversed, so gentle playing triggered a barky, Wurlitzer-like strike. V6.2 plays 4 for soft notes and 3 for louder ones.
@@ -147,5 +152,4 @@ Credits are in the app footer and must stay there.
 2. Louder, brighter piano recordings for driving sections. There are two loudness levels now.
 3. Ride cymbal detail: more takes, bell accents.
 4. Custom progressions.
-5. Endings: a proper last chord instead of a hard stop.
-6. Review the remaining song references from V3.
+5. Review the remaining song references from V3.
