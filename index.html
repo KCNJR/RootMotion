@@ -506,6 +506,14 @@ const MONTUNO=[
  [[[3,2.5,.7],[6,2.5,.7],[10.5,4,.8]],[[4.5,2.5,.75],[10.5,3,.8]]],
  [[[0,1.4,.8],[3,1.4,.75],[4.5,1.3,.85],[7.5,1.3,.8],[10.5,2.6,.92]],[[1.5,1.4,.8],[4.5,1.4,.85],[7.5,1.4,.85],[10.5,1.4,.95]]]];
 const CLAVE=[[3,6],[0,4.5,9]], CASCARA=[[1.5,3,6,10.5],[0,4.5,9]];
+// Phrases for a bar with two chords: every one of these plays both. A hit on tick 5 is the second chord, pushed early
+const SPLIT={
+ swing:[[[[0,5,.65],[6,5,.6]],[[0,4.2,.65],[5,5,.7]],[[0,5,.62],[8,3,.62]],[[3,2,.6],[6,5,.62]]],
+  [CH,[[0,1.4,.8],[6,4,.85]],[[2,1.4,.8],[5,4,.92]],[[3,1.4,.78],[8,3,.88]],[[0,4,.78],[5,1.4,.9],[11,4,.92]],[[0,4.5,.75],[6,1.4,.7],[8,3,.85]]],
+  [[[0,1.3,.85],[5,1.3,.95],[8,1.3,.8],[11,4,1]],[[2,1.3,.85],[5,1.3,.95],[9,2,.9]],[[0,1.3,.85],[3,1.3,.75],[5,3,1]],[[2,1.3,.85],[6,1.3,.8],[8,3,.98]],[[0,3,.85],[5,1.3,.95],[11,4,1]]]],
+ ballad:[[[0,5.5,.62],[6,5.5,.57]],[[0,4.5,.6],[5,6,.62]],[[0,5.5,.6],[6,2,.5],[8,4,.55]]],
+ shuffle:[[[0,4.2,.72],[5,4,.8]],[[2,1.2,.75],[5,1.2,.82],[8,1.2,.75],[11,3,.9]],[[0,1.3,.8],[5,1.4,.9],[8,3,.85]],[[3,1.2,.75],[9,1.4,.78]]],
+ waltz:[[[0,5.5,.65],[6,2.8,.62]],[[0,4,.75],[5,3.5,.82]],[[3,1.6,.75],[6,2.5,.75]],[[0,4,.75],[5,1.4,.85],[8,4,.85]]]};
 const COMP={mixed:'Varied',charleston:'Charleston',push:'Off-beat push',held:'Held chords'};
 const STAGES=[
  ['Organ triads','Plain root-position triads held on an organ. The simplest tuning check.'],
@@ -570,11 +578,23 @@ function drumBar({feel,energy,bar,fill,brushes,bpb},mem){
   }
   return d;
 }
-function compBar({feel,energy,bar,comp,bpb},mem){
-  const fit=p=>STRAIGHT[feel]?p.map(([t,l,v])=>[t%3===2?t-.5:t,l,v]):p;
-  if(comp==='charleston')return fit(CH); if(comp==='push')return bpb===3?[[5,1.5,.85],[8,4,.95]]:fit(PU);
-  if(feel==='bossa')return BOSSA[energy][bar%2]; if(feel==='afro')return MONTUNO[energy?1:0][bar%2];
-  const pool=(feel==='ballad'?BALLAD:feel==='waltz'?WALTZ[energy]:feel==='shuffle'?SHUF:PHRASES[feel==='two'?Math.max(0,energy-1):energy]).filter(p=>p!==mem.lastComp); return mem.lastComp=pickOne(pool);
+function compBar(o,mem){
+  const {feel,energy,bar,comp,bpb,beat,len,barBeat,ch}=o, split=beat===0&&barBeat===0&&len<bpb;
+  // No chord may be skipped. parts are the stretches of this bar that need a hit: [from, to, whether the chord ends there]
+  const parts=barBeat?[]:split?[[0,len*3,true],[len*3,bpb*3,true]]:beat===0&&mem.last!==ch.root+ch.q?[[0,bpb*3,len<=bpb]]:[];
+  // a hit just before a change belongs to the next chord, and a first chord already played early counts as heard
+  const early=(t,to)=>t%3>=1.5&&t>=to-3, heard=(p,[a,b,ends],k)=>(k===0&&!!mem.early)||p.some(([t])=>t>=a&&t<b&&!(ends&&early(t,b))||k>0&&t<a&&early(t,a)), whole=p=>parts.every((x,k)=>heard(p,x,k));
+  const fit=p=>STRAIGHT[feel]?p.map(([t,l,v])=>[t%3===2?t-.5:t,l,v]):p, two=feel==='two'?Math.max(0,energy-1):energy;
+  let p;
+  if(comp==='charleston')p=fit(CH); else if(comp==='push')p=bpb===3?[[5,1.5,.85],[8,4,.95]]:fit(PU);
+  else if(feel==='bossa')p=BOSSA[energy][bar%2]; else if(feel==='afro')p=MONTUNO[energy?1:0][bar%2];
+  else{
+    const all=split?(feel==='ballad'||feel==='shuffle'||feel==='waltz'?SPLIT[feel]:SPLIT.swing[two]):feel==='ballad'?BALLAD:feel==='waltz'?WALTZ[energy]:feel==='shuffle'?SHUF:PHRASES[two];
+    const good=all.filter(whole), fresh=good.filter(x=>x!==mem.lastComp); p=mem.lastComp=pickOne(fresh.length?fresh:good.length?good:all);
+  }
+  // last resort: add the missing chord on its own downbeat
+  parts.forEach((x,k)=>{if(!heard(p,x,k))p=[...p,[x[0],2.5,.75]].sort((a,b)=>a[0]-b[0])});
+  return p;
 }
 // Everything the band plays on one beat. mem remembers voicings, the bass line and this bar's phrases.
 function beatEvents(o,mem){

@@ -67,6 +67,9 @@ Each bar picks its own ride pattern and snare comments. Feathered kick in swing,
 ### Piano
 Phrases are drawn from a set for each energy level, never the same one twice in a row. An upbeat just before a chord change plays the next chord, and the following downbeat is left out.
 
+### Two chords in a bar
+The piano always plays both. Bars with two chords use their own phrases (`SPLIT`), and `compBar()` checks that every chord gets a hit, adding one on the chord's own downbeat if a phrase would miss it. An early hit just before a change counts for the chord it lands on.
+
 ### Pedal
 Notes ring past their written length and fade slowly. The Sustain slider sets how long. Bossa plays drier, and Afro-Cuban nearly dry.
 
@@ -109,6 +112,7 @@ The app is in labeled sections: 1 Patterns, 2 Harmony, 3 Rhythm, 4 Sound, 5 Tran
 | **V6.2 web** | Dec 30, 2026 | One Rhodes (the brighter one). Home Screen app: icon, full screen, offline, screen stays on while playing. Moved to GitHub |
 | **V7 web** | Dec 31, 2026 | Six song forms with lead-sheet charts. Play and tempo stay pinned to the bottom of the screen |
 | **V7.1 web** | Dec 31, 2026 | End button and proper endings |
+| **V7.2 web** | Dec 31, 2026 | Piano never skips a chord, including bars with two |
 
 ### V6.1 Rhodes fix
 - The recording numbers its layers from hardest (1) to softest (5). V5 and V6 had them reversed, so gentle playing triggered a barky, Wurlitzer-like strike. V6.2 plays 4 for soft notes and 3 for louder ones.
