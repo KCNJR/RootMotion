@@ -1,6 +1,6 @@
 // Makes the app work offline. The page is fetched fresh when there is a connection.
 // The recordings are large, so they come from the cache: raise VERSION whenever a samples file changes.
-const VERSION = 'jazz-roots-3';
+const VERSION = 'jazz-roots-4';
 const FILES = ['./', 'manifest.webmanifest', 'samples-rhythm.js', 'samples-keys.js', 'icons/icon-180.png', 'icons/icon-192.png',
   ...['accidentals', 'bodoni-moda-latin-500-normal', 'bodoni-moda-latin-600-normal', 'bodoni-moda-latin-500-italic', 'figtree-latin-400-normal', 'figtree-latin-500-normal', 'figtree-latin-600-normal', 'figtree-latin-700-normal'].map(f => `fonts/${f}.woff2`)];
 

@@ -39,7 +39,8 @@ MADE FOR THE MUSIC STAND
 - Large chords with the current bar lit up
 - Every voicing shown on a keyboard
 - The screen stays on while you play
+- A quick start guide built in
 - Works offline. No account, no ads, no tracking
 
 **Notes for App Review**
-Jazz Roots is a practice instrument, not a website. The player, recordings and fonts are all inside the app, and it never uses the network. Tap Play to hear the band, then End for an ending. No login is needed. The recordings are public domain or Creative Commons Attribution. Credits are at the bottom of the main screen.
+Jazz Roots is a practice instrument, not a website. The player, recordings and fonts are all inside the app, and it never uses the network. Tap Play to hear the band, then End for an ending. No login is needed. The recordings are public domain or Creative Commons Attribution. Credits are in the Guide.

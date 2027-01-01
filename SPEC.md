@@ -36,6 +36,7 @@ Priorities, unchanged from the iOS spec:
 | Display | Chord cards, beat dots, lit keyboard with note names, twelve-key sheet, roman numerals |
 | Mixer | Sustain, piano, bass, drums and room (reverb) |
 | Ending | End finishes the chorus and lands on a last chord. Press it again to cancel. Stop is still immediate |
+| Guide | Quick start, chord symbols, band settings, practice ideas, credits. Opens from the header, and from the tab bar on phones |
 | Shortcuts | Space plays and stops, E ends, left and right arrows change key, click a chord to hear it |
 
 Settings are remembered in the browser.
@@ -120,6 +121,7 @@ The app is in labeled sections: 1 Patterns, 2 Harmony, 3 Rhythm, 4 Sound, 5 Tran
 | **V8.2** | Jan 1, 2027 | First build in Xcode 27.3. Own font for flats and sharps, sound starts off the main thread |
 | **V8.3** | Jan 1, 2027 | Every pattern’s theory and tune list checked and rewritten. Four patterns added: ii-V chains, II7 and the bridge to IV, iii-VI and Dameron turnarounds, minor lines. New Afrobeat groove |
 | **V8.4** | Jan 1, 2027 | Afrobeat rebuilt from Kevin's description of the original drum part |
+| **V9** | Jan 1, 2027 | New look: logo and app icon (keys with roots), one-line description, player bar docked at the bottom, tabs on phones (Chart, Band, Library), built-in Guide. All ten key orders. No change to how the band plays |
 
 ### V6.1 Rhodes fix
 - The recording numbers its layers from hardest (1) to softest (5). V5 and V6 had them reversed, so gentle playing triggered a barky, Wurlitzer-like strike. V6.2 plays 4 for soft notes and 3 for louder ones.
