@@ -12,7 +12,7 @@
 **Price:** one-time purchase, no in-app purchases
 
 **Promotional text** (170 max)
-A piano, bass and drums trio that never plays the same chorus twice, ready whenever you want to practice.
+A piano, bass and drums trio that makes up its part as it goes, ready whenever you want to practice.
 
 **Keywords** (100 max)
 blues,chords,backing track,piano,bass,drums,swing,harmony,improvisation,bebop,rhythm changes,bossa
@@ -24,7 +24,7 @@ FORMS YOU NEED
 Basic blues, jazz blues, minor blues, Bird blues, rhythm changes and modal AABA, laid out like a lead sheet.
 
 ROOT MOVEMENTS
-Fifteen patterns, including ii-V-I, tritone substitutions, backdoor cadences and major-third cycles, most of them in both directions.
+Nineteen patterns, each in two versions: ii-V-I and ii-V chains, turnarounds, tritone substitutions, minor lines, backdoor cadences, major-third cycles and more. Each one names standards that use it.
 
 ALL TWELVE KEYS
 Stay in one key, or let the band move through all twelve by 4ths, half steps, whole steps, minor 3rds or at random.

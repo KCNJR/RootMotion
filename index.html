@@ -210,128 +210,159 @@ footer{color:var(--soft);font-size:15px;padding-top:0!important;padding-bottom:c
 
 /* ---------- 1 PATTERNS ---------- */
 const PATTERNS = [
- {id:"major-ii-v-i", cat:"cycle4th", name:"Major Cadence / Plagal Cycle",
-  about:"The fundamental engine of tonal jazz harmony. In reverse direction, descending 4ths produce the plagal back-cycle common in bebop turnaround endings.",
-  up:{label:"Ascending 4ths (Falling 5ths ii-V-I)", motion:"P4 ↑  |  P4 ↑",
-    songs:"Tune Up, Solar, Joy Spring, Autumn Leaves, Satin Doll",
+ {id:"major-ii-v-i", cat:"cycle4th", name:"Major ii-V-I", tabs:["ii-V-I","Double plagal"],
+  about:"The ii-V-I is the most common cadence in jazz: each root rises a 4th (or falls a 5th) and the 7th of each chord falls by step into the 3rd of the next. The double plagal cadence runs the other way, falling in 4ths from ♭VII to IV to I. It belongs more to rock, soul and gospel than to the standards.",
+  up:{label:"Rising 4ths (ii – V – I)", motion:"P4 ↑  |  P4 ↑",
+    songs:"Tune Up, Solar, Autumn Leaves, Afternoon in Paris, Pent-Up House",
     chords:[[2,"ii-7","m7","m9","m11"], [7,"V7","7","9","7alt"], [0,"IΔ7","maj7","maj9","maj7#11"], [0,"IΔ7","maj7","6/9","maj9"]]},
-  down:{label:"Descending 4ths (♭VII – IV – I)", motion:"P4 ↓  |  P4 ↓ Double plagal",
-    songs:"Hey Jude (coda), blues and gospel tags",
+  down:{label:"Falling 4ths (I – ♭VII – IV – I)", motion:"M2 ↓  |  P4 ↓  |  P4 ↓",
+    songs:"Hey Jude (coda). Rare as written changes in the standards",
     chords:[[0,"IΔ7","maj7","maj9","maj7#11"], [10,"♭VII7","7","9","13"], [5,"IV7","7","9","9#11"], [0,"IΔ7","maj7","6/9","maj9"]]}},
- {id:"minor-ii-v-i", cat:"cycle4th", name:"Minor Cadence / Minor Plagal",
-  about:"Features the half-diminished ii chord leading into an altered dominant resolving to minor tonic. In reverse, it explores minor plagal movement (♭vii – iv – i).",
-  up:{label:"Ascending 4ths Minor (iiø – V – i)", motion:"P4 ↑  |  P4 ↑ (Minor Context)",
-    songs:"Alone Together, Blue Bossa, Softly As In A Morning Sunrise",
-    chords:[[2,"iiø7","m7b5","m7b5","m9b5"], [7,"V7(♭9)","7b9","7b9b13","7alt"], [0,"i-7","m7","m(maj7)","m9"], [0,"i-7","m7","m6","m11"]]},
-  down:{label:"Descending 4ths Minor (♭vii – iv – i)", motion:"P4 ↓ Minor Subdominant Motion",
-    songs:"Minor blues, minor plagal vamps",
-    chords:[[0,"i-7","m7","m9","m11"], [10,"♭vii-7","m7","m9","m11"], [5,"iv-7","m7","m9","m11"], [0,"i-7","m7","m6","m(maj7)"]]}},
+ {id:"minor-ii-v-i", cat:"cycle4th", name:"Minor ii-V-i", minor:true, tabs:["iiø-V-i","Minor plagal"],
+  about:"A half-diminished ii chord and a V7 with a ♭9 lead to a minor home chord. The minor plagal version falls in 4ths, ♭vii to iv to i. Its last step, iv to i, is the sound of the minor blues.",
+  up:{label:"Rising 4ths (iiø – V7♭9 – i)", motion:"P4 ↑  |  P4 ↑",
+    songs:"Alone Together, Blue Bossa, Softly As In A Morning Sunrise, Beautiful Love",
+    chords:[[2,"iiø7","m7b5","m7b5","m9b5"], [7,"V7(♭9)","7b9","7b9b13","7alt"], [0,"i","m7","m(maj7)","m9"], [0,"i","m7","m6","m11"]]},
+  down:{label:"Falling 4ths (i – ♭vii – iv – i)", motion:"M2 ↓  |  P4 ↓  |  P4 ↓",
+    songs:"Mr. P.C. and Equinox have the iv to i. The full cycle is mostly a practice pattern",
+    chords:[[0,"i","m7","m9","m11"], [10,"♭vii-7","m7","m9","m11"], [5,"iv-7","m7","m9","m11"], [0,"i","m7","m6","m(maj7)"]]}},
  {id:"extended-diatonic-circle", cat:"cycle4th", name:"Diatonic Circle of 4ths / 5ths",
-  about:"Continuous motion through the diatonic scale degrees. Ascending 4ths drive functional resolutions; descending 4ths build modal, non-dominant arches.",
-  up:{label:"Ascending 4ths (iii – vi – ii – V – I)", motion:"Continuous Diatonic P4 Ascents",
+  about:"Roots move in 4ths while every chord stays in the key. Rising, each chord leads to the next, and whole tunes are built on it. Falling, nothing pulls toward home, so it floats.",
+  up:{label:"Rising 4ths (iii – vi – ii – V – I – IV)", motion:"P4 ↑ throughout, inside the key",
     songs:"Fly Me to the Moon, Autumn Leaves, All the Things You Are",
     chords:[[4,"iii-7","m7","m7","m11"], [9,"vi-7","m7","m9","m11"], [2,"ii-7","m7","m9","m11"], [7,"V7","7","13","7alt"], [0,"IΔ7","maj7","maj9","maj7#11"], [5,"IVΔ7","maj7","maj9","maj7#11"]]},
-  down:{label:"Descending 4ths (I – V – ii – vi – iii)", motion:"Continuous Diatonic P4 Descents (P5 Ascents)",
-    songs:"Hey Joe, Rock/Fusion vamps, modal folk jazz progressions",
+  down:{label:"Falling 4ths (I – V – ii – vi – iii – viiø)", motion:"P4 ↓ throughout, inside the key",
+    songs:"Rare in the standards. A practice pattern for playing the cycle backward",
     chords:[[0,"IΔ7","maj7","maj9","maj7#11"], [7,"V7","7","9","13"], [2,"ii-7","m7","m9","m11"], [9,"vi-7","m7","m9","m11"], [4,"iii-7","m7","m7","m11"], [11,"viiø7","m7b5","m7b5","m9b5"]]}},
  {id:"rhythm-bridge", cat:"cycle4th", name:"Dominant 7th Cycle",
-  about:"Secondary dominants resolving forward in 4ths (Rhythm Changes bridge). In reverse, dominants step up in 5ths creating back-cycling tension.",
-  up:{label:"Forward Cycle in 4ths (III7 – VI7 – II7 – V7)", motion:"Chromatic Dominants in P4s: III7 – VI7 – II7 – V7",
-    songs:"I Got Rhythm, Scrapple from the Apple, Oleo, Jordu",
+  about:"Each dominant 7th is the V7 of the one after it. This is the rhythm changes bridge, where each chord lasts two bars. Follow the 3rds and 7ths: they slide down by half steps and trade places on every chord. The reverse cycle moves away from home instead of toward it.",
+  up:{label:"Rising 4ths (III7 – VI7 – II7 – V7)", motion:"P4 ↑ throughout, all dominants",
+    songs:"I Got Rhythm, Oleo and Scrapple from the Apple (bridges), Jordu (bridge), Sweet Georgia Brown (from VI7)",
     chords:[[4,"III7","7","9","7#11"], [9,"VI7","7","13","7b9"], [2,"II7","7","9","7#11"], [7,"V7","7","13","7alt"]]},
-  down:{label:"Reverse Cycle in 5ths (V7 – II7 – VI7 – III7)", motion:"Dominants ascending P5: V7 – II7 – VI7 – III7",
-    songs:"Free-bop dominant extensions, Thelonious Monk reharms",
+  down:{label:"Rising 5ths (V7 – II7 – VI7 – III7)", motion:"P5 ↑ throughout, all dominants",
+    songs:"Hey Joe moves its roots this way, with plain major chords. In jazz, a practice pattern",
     chords:[[7,"V7","7","13","7alt"], [2,"II7","7","9","7#11"], [9,"VI7","7","13","7b9"], [4,"III7","7","9","7#11"]]}},
- {id:"tritone-sub", cat:"chromatic", name:"Tritone Sub / Half-Step Cadence",
-  about:"Replaces the primary V7 with a dominant chord rooted a tritone away (♭II7). Resolves downward by half step; in reverse, approaches the tonic from VII7 below.",
-  up:{label:"Ascending Half-Step Sub (ii – VII7 – I)", motion:"m2 ↑ Half-step approach from below",
-    songs:"Count Basie endings, Duke Ellington passing chords",
-    chords:[[2,"ii-7","m7","m9","m11"], [11,"VII7","7","7#11","7alt"], [0,"IΔ7","maj7","maj9","maj7#11"], [0,"IΔ7","maj7","6/9","maj9"]]},
-  down:{label:"Descending Half-Step Sub (ii – ♭II7 – I)", motion:"m2 ↓ Chromatic Bass Descent to Tonic",
-    songs:"Girl From Ipanema, Ceora, Desafinado, Mood Indigo",
-    chords:[[2,"ii-7","m7","m9","m11"], [1,"♭II7","7","7#11","7alt"], [0,"IΔ7","maj7","maj9","maj7#11"], [0,"IΔ7","maj7","6/9","maj9"]]}},
+ {id:"ii-v-chains", cat:"cycle4th", name:"Chains of ii-Vs", tabs:["Whole step","Half step"],
+  about:"By whole step, each I chord turns minor and becomes the ii of a key a whole step lower. By half step, ii-V pairs slide down until they reach the real ii-V of the key.",
+  up:{label:"Down by whole step (ii – V – I, then I becomes ii)", motion:"Key centers fall M2 ↓",
+    songs:"How High the Moon, Ornithology, Tune Up, Solar, Cherokee (bridge)",
+    chords:[[2,"ii-7","m7","m9","m11"], [7,"V7","7","13","7alt"], [0,"IΔ7","maj7","maj9","6/9"], [0,"i-7 (new ii)","m7","m9","m11"], [5,"IV7 (new V)","7","13","7alt"], [10,"♭VIIΔ7 (new I)","maj7","maj9","6/9"]]},
+  down:{label:"Down by half step (iii – VI7 – ♭iii – ♭VI7 – ii – V7)", motion:"ii-V pairs fall m2 ↓",
+    songs:"Blues for Alice (bars 7 to 10), Satin Doll",
+    chords:[[4,"iii-7","m7","m7","m11"], [9,"VI7","7","13","7alt"], [3,"♭iii-7","m7","m9","m11"], [8,"♭VI7","7","13","13#11"], [2,"ii-7","m7","m9","m11"], [7,"V7","7","13","7alt"]]}},
+ {id:"two-dominant", cat:"cycle4th", name:"II7 and the Bridge to IV", tabs:["II7 to ii","Bridge to IV"],
+  about:"II7 is the V7 of V. In countless standards it turns minor before it resolves, so its 3rd falls a half step. The bridge to IV (musicians call it the Montgomery-Ward bridge) uses I7 as the V7 of IV, then II7 to get back to V7.",
+  up:{label:"II7 to ii (I – II7 – ii – V7)", motion:"M2 ↑  |  same root  |  P4 ↑",
+    songs:"Take the A Train, The Girl From Ipanema, Desafinado, Mood Indigo, Exactly Like You",
+    chords:[[0,"IΔ7","maj7","6/9","maj9"], [2,"II7","7","9","7#11"], [2,"ii-7","m7","m9","m11"], [7,"V7","7","13","7alt"]]},
+  down:{label:"Bridge to IV (v – I7 – IV – vi – II7 – V7)", motion:"To IV, then up a whole step to V",
+    songs:"Satin Doll, Honeysuckle Rose, On the Sunny Side of the Street (all bridges)",
+    chords:[[7,"v-7","m7","m9","m11"], [0,"I7","7","13","7alt"], [5,"IVΔ7","maj7","maj9","6/9"], [9,"vi-7","m7","m9","m11"], [2,"II7","7","9","7#11"], [7,"V7","7","13","7alt"]]}},
+ {id:"turnarounds", cat:"turn", name:"iii-VI-ii-V and Dameron Turnarounds", tabs:["iii-VI-ii-V","Dameron"],
+  about:"A turnaround fills the last bars of a section and leads back to the top. iii-7 stands in for the I chord, and VI7 is the V7 of ii. Tadd Dameron’s version replaces VI, ii and V with chords a tritone away: ♭III, ♭VI and ♭II. Each of those can be a major 7th or a dominant 7th.",
+  up:{label:"iii – VI7 – ii – V7", motion:"P4 ↑ throughout",
+    songs:"Rhythm changes, and the last two bars of many blues and standards",
+    chords:[[4,"iii-7","m7","m7","m11"], [9,"VI7","7","7b9","7alt"], [2,"ii-7","m7","m9","m11"], [7,"V7","7","13","7alt"]]},
+  down:{label:"Dameron turnaround (I – ♭III – ♭VI – ♭II)", motion:"m3 ↑  |  P4 ↑  |  P4 ↑  |  m2 ↓ home",
+    songs:"Lady Bird, Half Nelson",
+    chords:[[0,"IΔ7","maj7","maj9","6/9"], [3,"♭III7","7","9","13#11"], [8,"♭VIΔ7","maj7","maj9","maj7#11"], [1,"♭II7","7","9","13#11"]]}},
+ {id:"diatonic-thirds-turnaround", cat:"turn", name:"I-vi-ii-V Turnaround", tabs:["I-vi-ii-V","I-iii-IV-V"],
+  about:"The basic turnaround. IΔ7 and vi-7 share three of their four notes, so the change is mostly in the bass. Starting with I to iii is gentler still: those two chords also share three notes.",
+  up:{label:"I – vi – ii – V", motion:"m3 ↓  |  P4 ↑  |  P4 ↑",
+    songs:"Blue Moon, Isn’t It Romantic?, Cheek to Cheek, rhythm changes (A sections, often with VI7)",
+    chords:[[0,"IΔ7","maj7","maj9","6/9"], [9,"vi-7","m7","m9","m11"], [2,"ii-7","m7","m9","m11"], [7,"V7","7","13","7alt"]]},
+  down:{label:"I – iii – IV – V", motion:"M3 ↑  |  m2 ↑  |  M2 ↑",
+    songs:"On the Sunny Side of the Street has the same roots, with III7 in place of iii-7",
+    chords:[[0,"IΔ7","maj7","maj9","6/9"], [4,"iii-7","m7","m7","m11"], [5,"IVΔ7","maj7","maj9","maj7#11"], [7,"V7","7","13","7alt"]]}},
+ {id:"minor-lines", cat:"turn", name:"Minor Lines", minor:true, tabs:["Inner line","Bass line"],
+  about:"One minor chord, kept moving by a single voice that falls by half steps: root, major 7th, ♭7th, 6th. Listen for it inside the piano chords. In the other version the whole harmony walks down from i to V7, known as the Andalusian cadence.",
+  up:{label:"Line cliché (i – i(maj7) – i7 – i6)", motion:"Roots stay put. One voice falls m2 ↓",
+    songs:"My Funny Valentine, In a Sentimental Mood, Blue Skies, In Walked Bud",
+    chords:[[0,"i","m","m","m"], [0,"i(maj7)","m(maj7)","m(maj7)","m(maj7)"], [0,"i-7","m7","m9","m9"], [0,"i6","m6","m6","m6"]]},
+  down:{label:"Andalusian cadence (i – ♭VII7 – ♭VI7 – V7)", motion:"M2 ↓  |  M2 ↓  |  m2 ↓",
+    songs:"Song for My Father, Hit the Road Jack",
+    chords:[[0,"i-7","m7","m9","m11"], [10,"♭VII7","7","9","13"], [8,"♭VI7","7","9","13#11"], [7,"V7","7b9","7b9b13","7alt"]]}},
+ {id:"tritone-sub", cat:"chromatic", name:"Tritone Sub / Half-Step Cadence", tabs:["From above","From below"],
+  about:"From above, ♭II7 replaces V7. Their roots are a tritone apart, but they share the same 3rd and 7th with the jobs swapped, and the bass falls by half steps to I. From below, the ii-V of the iii chord (♯iv-7 to VII7) skips iii and slips up a half step to I.",
+  up:{label:"Tritone sub (ii – ♭II7 – I)", motion:"m2 ↓  |  m2 ↓",
+    songs:"The Girl From Ipanema, One Note Samba",
+    chords:[[2,"ii-7","m7","m9","m11"], [1,"♭II7","7","7#11","13#11"], [0,"IΔ7","maj7","maj9","maj7#11"], [0,"IΔ7","maj7","6/9","maj9"]]},
+  down:{label:"Half step from below (♯iv – VII7 – I)", motion:"P4 ↑  |  m2 ↑",
+    songs:"Groovin’ High, Whispering, I Remember You",
+    chords:[[6,"♯iv-7","m7","m9","m11"], [11,"VII7","7","13","7alt"], [0,"IΔ7","maj7","maj9","maj7#11"], [0,"IΔ7","maj7","6/9","maj9"]]}},
  {id:"passing-diminished", cat:"chromatic", name:"Passing Diminished Chords",
-  about:"Bridges whole-step diatonic scale degrees. Ascending passing diminished acts like secondary dominants (♯I°7 = VI7♭9); descending bridges iii down to ii.",
-  up:{label:"Ascending Passing Diminished (I – ♯I°7 – ii)", motion:"m2 ↑ Chromatic Passing Root",
-    songs:"Have You Met Miss Jones, Cherokee, Ain’t Misbehavin’",
+  about:"A diminished 7th fills the half step between two chords a whole step apart. Rising, ♯I°7 is VI7(♭9) without its root, so it pulls to ii like a dominant. Falling, ♭iii°7 is a color chord: the bass does the work.",
+  up:{label:"Rising (I – ♯I°7 – ii – V7)", motion:"m2 ↑  |  m2 ↑",
+    songs:"Have You Met Miss Jones?, Easy Living, Ain’t Misbehavin’",
     chords:[[0,"IΔ7","maj7","maj7","maj9"], [1,"♯I°7","dim7","dim7","dim7"], [2,"ii-7","m7","m9","m11"], [7,"V7","7","13","7alt"]]},
-  down:{label:"Descending Passing Diminished (iii – ♭iii°7 – ii)", motion:"m2 ↓ Chromatic Passing Root",
-    songs:"Body and Soul, Sophisticated Lady, My Romance",
-    chords:[[4,"iii-7","m7","m7","m9"], [3,"♭iii°7","dim7","dim7","dim7"], [2,"ii-7","m7","m9","m11"], [7,"V7","7","13","7alt"]]}},
- {id:"chromatic-dominant-chain", cat:"chromatic", name:"Chromatic Dominant Chain",
-  about:"Dominant 7th chords stepping consecutively by half steps. Descending forms Bird Blues; ascending creates rising substitute excitement.",
-  up:{label:"Ascending Chromatic Dominants", motion:"Continuous m2 ↑ Chromatic Slides",
-    songs:"Tadd Dameron turnarounds, Dizzy Gillespie bebop bridges",
-    chords:[[10,"♭VII7","7","7#11","7alt"], [11,"VII7","7","7#11","7alt"], [0,"I7","7","9","13"], [1,"♭II7","7","7#11","7alt"]]},
-  down:{label:"Descending Dominant Chain (\"Bird Blues\")", motion:"Continuous m2 ↓ Chromatic Dominant Slides",
-    songs:"Blues for Alice, Freight Trane, Chi-Chi, Corcovado",
-    chords:[[4,"iii-7","m7","m7","m9"], [3,"♭III7","7","7","7#11"], [2,"ii-7","m7","m9","m11"], [1,"♭II7","7","7#11","7alt"]]}},
+  down:{label:"Falling (iii – ♭iii°7 – ii – V7)", motion:"m2 ↓  |  m2 ↓",
+    songs:"Body and Soul, Night and Day, Someday My Prince Will Come, My Romance",
+    chords:[[4,"iii-7","m7","m7","m11"], [3,"♭iii°7","dim7","dim7","dim7"], [2,"ii-7","m7","m9","m11"], [7,"V7","7","13","7alt"]]}},
+ {id:"chromatic-dominant-chain", cat:"chromatic", name:"Chromatic Chain",
+  about:"Roots move by half step throughout. Falling, this is iii-VI-ii-V with tritone subs in place of VI7 and V7. Rising, dominant 7ths climb side by side with no cadence until you choose to stop.",
+  up:{label:"Rising dominants (♭VII7 – VII7 – I7 – ♭II7)", motion:"m2 ↑ throughout",
+    songs:"Well, You Needn’t (Monk’s own bridge climbs in half steps, then falls)",
+    chords:[[10,"♭VII7","7","9","13#11"], [11,"VII7","7","9","13#11"], [0,"I7","7","9","13#11"], [1,"♭II7","7","9","13#11"]]},
+  down:{label:"Falling (iii – ♭III7 – ii – ♭II7)", motion:"m2 ↓ throughout",
+    songs:"One Note Samba",
+    chords:[[4,"iii-7","m7","m7","m11"], [3,"♭III7","7","7#11","13#11"], [2,"ii-7","m7","m9","m11"], [1,"♭II7","7","7#11","13#11"]]}},
  {id:"scalar-stepwise", cat:"stepwise", name:"Scalar Stepwise Motion",
-  about:"Moving diatonically along the scale. Ascending walk-ups build optimistic linear momentum toward IV; descending walk-downs create poignant releases.",
-  up:{label:"Ascending Scalar Walk-Up (I – ii – iii – IV)", motion:"M2 ↑  |  M2 ↑  |  m2 ↑ Stepwise Ascent",
-    songs:"Like Someone in Love, Someday My Prince Will Come",
+  about:"Chords walk up or down the major scale. None of them is a dominant, so the sense of direction comes from the bass line and the melody.",
+  up:{label:"Walking up (I – ii – iii – IV)", motion:"M2 ↑  |  M2 ↑  |  m2 ↑",
+    songs:"Here, There and Everywhere. My Romance opens with the first three chords",
     chords:[[0,"IΔ7","maj7","maj9","maj7#11"], [2,"ii-7","m7","m9","m11"], [4,"iii-7","m7","m7","m11"], [5,"IVΔ7","maj7","maj9","maj7#11"]]},
-  down:{label:"Descending Scalar Walk-Down (IV – iii – ii – I)", motion:"m2 ↓  |  M2 ↓  |  M2 ↓ Stepwise Descent",
-    songs:"Solar (descending whole-step keys), My Funny Valentine, Lament",
-    chords:[[5,"IVΔ7","maj7","maj9","maj7#11"], [4,"iii-7","m7","m7","m9"], [2,"ii-7","m7","m9","m11"], [0,"IΔ7","maj7","maj9","6/9"]]}},
+  down:{label:"Walking down (IV – iii – ii – I)", motion:"m2 ↓  |  M2 ↓  |  M2 ↓",
+    songs:"Night and Day has a chromatic cousin: ♯ivø, iv, iii, ♭iii°, ii",
+    chords:[[5,"IVΔ7","maj7","maj9","maj7#11"], [4,"iii-7","m7","m7","m11"], [2,"ii-7","m7","m9","m11"], [0,"IΔ7","maj7","maj9","6/9"]]}},
  {id:"modal-whole-step", cat:"stepwise", name:"Modal Whole-Step Shift",
-  about:"A hallmark of post-bop and modal jazz. Moving whole steps without standard cadential resolution frees the soloist into linear, pentatonic exploration.",
-  up:{label:"Ascending Whole-Step Shift (i-7 → ii-7)", motion:"M2 ↑ Whole Step Shift",
+  about:"One minor sound, then the same kind of sound a whole step away. There is no cadence to follow, so the music comes from melody, rhythm and the moment of the shift.",
+  up:{label:"Up a whole step (i-7 – ii-7)", motion:"M2 ↑",
     songs:"Milestones (1958). Compare So What and Impressions, which shift by a half step",
     chords:[[0,"i-7","m7","m11","m11"], [0,"i-7","m7","m11","m11"], [2,"ii-7","m7","m11","m11"], [2,"ii-7","m7","m11","m11"]]},
-  down:{label:"Descending Whole-Step Shift (ii-7 → i-7)", motion:"M2 ↓ Whole Step Shift",
+  down:{label:"Down a whole step (ii-7 – i-7)", motion:"M2 ↓",
     songs:"Milestones (1958), returning to the A section",
     chords:[[2,"ii-7","m7","m11","m11"], [2,"ii-7","m7","m11","m11"], [0,"i-7","m7","m11","m11"], [0,"i-7","m7","m11","m11"]]}},
  {id:"deceptive-resolution", cat:"stepwise", name:"Deceptive Cadence", tabs:["To vi","To ♭VI"],
-  about:"Subverts the listener’s expectation by resolving the dominant up a whole step to the submediant (vi) or a half step to ♭VIΔ7, prolonging the harmonic journey and suspense.",
-  up:{label:"Up a whole step (ii – V7 – vi)", motion:"M2 ↑ V7 steps up instead of resolving to I",
-    songs:"Prelude to a Kiss, I Remember You, In a Sentimental Mood",
+  about:"V7 promises the I chord and goes somewhere else: up a whole step to vi, which shares most of its notes with I, or up a half step to ♭VIΔ7, borrowed from the minor key. Both keep the music going when the ear expects it to stop.",
+  up:{label:"Up a whole step (ii – V7 – vi)", motion:"P4 ↑  |  M2 ↑",
+    songs:"Most often a way to delay an ending or reharmonize a final I chord",
     chords:[[2,"ii-7","m7","m9","m11"], [7,"V7","7","13","7alt"], [9,"vi-7","m7","m9","m11"], [9,"vi-7","m7","m9","m11"]]},
-  down:{label:"Up a half step (ii – V7 – ♭VIΔ7)", motion:"m2 ↑ V7 steps up instead of resolving to I",
-    songs:"Prelude to a Kiss, I Remember You, In a Sentimental Mood",
+  down:{label:"Up a half step (ii – V7 – ♭VIΔ7)", motion:"P4 ↑  |  m2 ↑",
+    songs:"Most often a surprise last chord, before a final ♭II to I",
     chords:[[2,"ii-7","m7","m9","m11"], [7,"V7","7","13","7alt"], [8,"♭VIΔ7","maj7","maj9","maj7#11"], [8,"♭VIΔ7","maj7","maj9","maj7#11"]]}},
  {id:"coltrane-changes", cat:"thirds", name:"Coltrane Changes (Major 3rd Matrix)",
-  about:"Divides the 12-tone octave into three equal major thirds. Every transition between the three tonal centers is prepared by its secondary dominant 7th chord.",
-  up:{label:"Ascending Major 3rds (with Secondary Dominants)", motion:"Down m2 to V7 → Up P4 to Tonic (+4 semitones net)",
+  about:"Three key centers a major 3rd apart divide the octave into equal parts. Each one is set up by its own V7. Learn the three home chords first, then add the dominants between them.",
+  up:{label:"Rising major 3rds", motion:"Down m2 to V7, up P4 to the new I (M3 ↑ in all)",
     songs:"Have You Met Miss Jones? (end of the bridge, D up to G♭)",
     chords:[[0,"IΔ7","maj7","maj7","maj7#11"], [11,"V7/III","7","7","7b9"], [4,"IIIΔ7","maj7","maj7","maj7#11"], [3,"V7/♭VI","7","7","7#11"], [8,"♭VIΔ7","maj7","maj7","maj7#11"], [7,"V7/I","7","7","7alt"]]},
-  down:{label:"Descending Major 3rds (Giant Steps Matrix)", motion:"Up m3 to V7 → Up P4 to Tonic (−4 semitones net)",
-    songs:"Giant Steps, Countdown, 26-2",
+  down:{label:"Falling major 3rds (Giant Steps)", motion:"Up m3 to V7, up P4 to the new I (M3 ↓ in all)",
+    songs:"Giant Steps, Countdown, 26-2, Have You Met Miss Jones? (start of the bridge)",
     chords:[[0,"IΔ7","maj7","maj7","maj7#11"], [3,"V7/♭VI","7","7","7b9"], [8,"♭VIΔ7","maj7","maj7","maj7#11"], [11,"V7/III","7","7","7#11"], [4,"IIIΔ7","maj7","maj7","maj7#11"], [7,"V7/I","7","7","7alt"]]}},
- {id:"diminished-axis", cat:"thirds", name:"Diminished Axis (Minor 3rd Symmetrical Cycle)",
-  about:"Chords jump in equal minor 3rds (3 semitones). Because the diminished scale repeats symmetrically, these dominants share common voice-leading and tritone pairings.",
-  up:{label:"Ascending Minor 3rds", motion:"m3 ↑ (+3 semitones: 0 - 3 - 6 - 9)",
-    songs:"Giant Steps bridge substitutions, diminished dominant passes",
+ {id:"diminished-axis", cat:"thirds", name:"Diminished Axis (Minor 3rd Cycle)",
+  about:"Four dominant 7ths a minor 3rd apart all fit the same half-whole diminished scale, so one idea works over all of them. Chords a tritone apart also share their 3rd and 7th. Players use any of the four in place of one dominant.",
+  up:{label:"Rising minor 3rds", motion:"m3 ↑ throughout",
+    songs:"Mostly a source of substitutions. Central Park West uses four major keys related this way",
     chords:[[0,"I7","7","7#9","7alt"], [3,"♭III7","7","7#9","7alt"], [6,"♭V7","7","7#9","7alt"], [9,"VI7","7","7#9","7alt"]]},
-  down:{label:"Descending Minor 3rds", motion:"m3 ↓ (-3 semitones: 0 - 9 - 6 - 3)",
-    songs:"Stella by Starlight (opening diminished axis), Epistrophy reharms",
+  down:{label:"Falling minor 3rds", motion:"m3 ↓ throughout",
+    songs:"Mostly a source of substitutions. Central Park West uses four major keys related this way",
     chords:[[0,"I7","7","7#9","7alt"], [9,"VI7","7","7#9","7alt"], [6,"♭V7","7","7#9","7alt"], [3,"♭III7","7","7#9","7alt"]]}},
- {id:"diatonic-thirds-turnaround", cat:"thirds", name:"Diatonic 3rds Turnaround",
-  about:"The classic I-vi-ii-V turnaround. The descent down a minor 3rd from I to vi preserves two common tones; in reverse (I - iii - IV - V), thirds rise gracefully.",
-  up:{label:"Ascending 3rds to Subdominant (I – iii – IV – V)", motion:"M3 ↑ from I to iii, then step to IV and V",
-    songs:"Night and Day, On the Sunny Side of the Street",
-    chords:[[0,"IΔ7","maj7","maj9","6/9"], [4,"iii-7","m7","m7","m9"], [5,"IVΔ7","maj7","maj9","maj7#11"], [7,"V7","7","13","7alt"]]},
-  down:{label:"Descending 3rd Turnaround (I – vi – ii – V)", motion:"m3 ↓ from I to vi, then Falling 4ths to Tonic",
-    songs:"Ain’t Misbehavin’, Cheek to Cheek, Rhythm Changes A-Section",
-    chords:[[0,"IΔ7","maj7","maj9","6/9"], [9,"vi-7","m7","m9","7alt"], [2,"ii-7","m7","m9","m11"], [7,"V7","7","13","7alt"]]}},
- {id:"backdoor-cadence", cat:"backdoor", name:"Backdoor vs. Frontdoor Cadence",
-  about:"Approaches the tonic from below via the flat-seven dominant (♭VII7) instead of traditional V7. In reverse, frontdoor V7 contrasts with minor plagal color.",
-  up:{label:"Backdoor Resolution (iv7 – ♭VII7 – I)", motion:"P4 ↑ from iv to ♭VII7, then M2 ↑ to Tonic I",
-    songs:"Lady Bird, Yardbird Suite, Stella by Starlight, Lazy Bird",
-    chords:[[5,"iv-7","m7","m9","m11"], [10,"♭VII7","7","9#11","13#11"], [0,"IΔ7","maj7","maj9","maj7#11"], [0,"IΔ7","maj7","6/9","maj9"]]},
-  down:{label:"Deceptive Backdoor Step-Down (I – ♭VII7 – IV)", motion:"M2 ↓ Step-down to ♭VII7",
-    songs:"Watermelon Man, Cantaloupe Island (blues substitutions)",
-    chords:[[0,"IΔ7","maj7","maj9","maj7#11"], [10,"♭VII7","7","9#11","13#11"], [5,"IVΔ7","maj7","maj9","maj7#11"], [0,"IΔ7","maj7","6/9","maj9"]]}},
+ {id:"backdoor-cadence", cat:"backdoor", name:"Backdoor Cadence and Minor iv", tabs:["Backdoor","IV to iv"],
+  about:"♭VII7 reaches the I chord from a whole step below instead of through V7. It usually follows iv-7, borrowed from the minor key. In the second version IV turns to iv first: hear its 3rd fall a half step, then another into the 5th of I.",
+  up:{label:"Backdoor ii-V (iv – ♭VII7 – I)", motion:"P4 ↑  |  M2 ↑",
+    songs:"Lady Bird, Yardbird Suite, Just Friends, Misty",
+    chords:[[5,"iv-7","m7","m9","m11"], [10,"♭VII7","7","9","13#11"], [0,"IΔ7","maj7","maj9","maj7#11"], [0,"IΔ7","maj7","6/9","maj9"]]},
+  down:{label:"IV to iv (IV – iv – ♭VII7 – I)", motion:"Same root  |  P4 ↑  |  M2 ↑",
+    songs:"Just Friends, Misty, All of Me (IV and iv, often without the ♭VII7)",
+    chords:[[5,"IVΔ7","maj7","maj9","6/9"], [5,"iv-7","m7","m9","m11"], [10,"♭VII7","7","9","13#11"], [0,"IΔ7","maj7","maj9","6/9"]]}},
  {id:"pedal-point-shift", cat:"backdoor", name:"Pedal Point Movement", pedal:true,
-  about:"The bass remains stationary on a single pedal note while upper structures oscillate chromatically or diatonically overhead.",
-  up:{label:"Ascending Chromatic Shifts over Pedal (I → ♭IIΔ7/I)", motion:"Static Bass, Upper structures rise m2 ↑",
-    songs:"On Green Dolphin Street, Nica’s Dream, A Night in Tunisia",
+  about:"The bass holds the home note, touching its 5th, while the chords above it move away and come back. The further the chord is from the bass, the stronger the pull home.",
+  up:{label:"Chords move up a half step over the pedal (♭IIΔ7/I)", motion:"Bass stays. Chords move m2 ↑ and back",
+    songs:"On Green Dolphin Street. Naima is built on pedals too, with different chords",
     chords:[[0,"IΔ7","maj7","maj7","maj9"], [1,"♭IIΔ7/I","maj7","maj7#11","maj7#11"], [0,"IΔ7","maj7","maj9","maj7#11"], [7,"V7/I","7","13sus","7alt"]]},
-  down:{label:"Descending Chromatic Shifts over Pedal (I → VIIΔ7/I)", motion:"Static Bass, Upper structures descend m2 ↓",
-    songs:"Quiet Nights of Quiet Stars (Corcovado), Jobim intros",
+  down:{label:"Chords move down a half step over the pedal (VIIΔ7/I)", motion:"Bass stays. Chords move m2 ↓ and back",
+    songs:"Mostly a color for intros and endings. A major triad on VII over I makes a diminished sound",
     chords:[[0,"IΔ7","maj7","maj7","maj9"], [11,"VIIΔ7/I","maj7","maj7#11","maj7#11"], [0,"IΔ7","maj7","maj9","maj7#11"], [7,"V7/I","7","13sus","7alt"]]}}
 ];
-
 
 /* Song forms. Bars are separated by |, and two chords in a bar share it equally.
    Each chord name is looked up in CHORD: [semitones above key, basic, standard, altered]. A ~ marks a second flavor of the same chord. */
@@ -346,7 +377,7 @@ const CHORD = {
 };
 const FORMS = [
  {id:'blues-basic', cat:'blues', name:'Basic blues', home:5, sum:'I7, IV7 and V7',
-  about:'Three chords and nothing else. Play the same idea over the I7 and the IV7 and hear how the 3rd of one becomes the 7th of the other. The last bar turns you back to the top.',
+  about:'Three chords and nothing else. When I7 moves to IV7, its 3rd falls a half step to become the 7th of the new chord, and its 7th falls a half step to become the 3rd. The last bar turns you back to the top.',
   songs:'C Jam Blues, Sonnymoon for Two',
   parts:[['','I7 | I7 | I7 | I7 | IV7 | IV7 | I7 | I7 | V7 | IV7 | I7 | V7']]},
  {id:'blues-jazz', cat:'blues', name:'Jazz blues', home:5, sum:'Adds the ii-V-I and a turnaround',
@@ -355,7 +386,7 @@ const FORMS = [
   parts:[['','I7 | IV7 | I7 | v-7 I7 | IV7 | ♯IV°7 | I7 | iiiø7 VI7 | ii-7 | V7 | I7 VI7 | ii-7 V7']]},
  {id:'blues-minor', cat:'blues', name:'Minor blues', home:0, minor:true, sum:'Minor i and iv, then ♭VI7 to V7',
   about:'Long stretches of the tonic minor, then the moment everyone waits for: ♭VI7 falling a half step to V7 in bars 9 and 10. Also try it as a jazz waltz.',
-  songs:'Mr. P.C., Equinox, Birks’ Works',
+  songs:'Mr. P.C., Equinox',
   parts:[['','i-7 | i-7 | i-7 | i-7 | iv-7 | iv-7 | i-7 | i-7 | ♭VI7 | V7~ | i-7 | iiø7 V7~']]},
  {id:'blues-bird', cat:'blues', name:'Bird blues', home:5, sum:'Charlie Parker’s chain of ii-Vs',
   about:'Charlie Parker’s version starts on a major 7th and falls through ii-Vs to reach the IV7 in bar 5. From bar 6 the ii-Vs slide down by half steps. Learn the roots first, then connect the 3rds and 7ths.',
@@ -394,7 +425,7 @@ const Q = {
  '7':['7','',[4,10,14],MA,...bDom], '9':['9','',[4,10,14],MA,...bDom], '13':['13','',[4,10,21],MA,...bDom], '7b9':['7','♭9',[4,10,13],MA,...b7b9],
  '7b9b13':['7','♭9♭13',[4,10,13,20],MA,...bAlt], '7alt':['7','alt',[4,10,13,20],MA,...bAlt], '7#9':['7','♯9',[4,10,15],MA,...bDom], '7#11':['7','♯11',[4,10,18],MA,...bDom],
  '9#11':['9','♯11',[4,10,14,18],MA,...bDom], '13#11':['13','♯11',[4,10,18,21],MA,...bDom], '13sus':['13','sus',[5,10,14,21],[0,5,7],...bSus],
- 'm7':['m7','',[3,10,14],MI,...bMin], 'm9':['m9','',[3,10,14],MI,...bMin], 'm11':['m11','',[3,10,14,17],MI,...bMin], 'm6':['m6','',[3,9,14],MI,...bM6], 'm(maj7)':['mΔ7','',[3,11,14],MI,...bMM],
+ 'm':['m','',[3,12,14],MI,...bM6], 'm7':['m7','',[3,10,14],MI,...bMin], 'm9':['m9','',[3,10,14],MI,...bMin], 'm11':['m11','',[3,10,14,17],MI,...bMin], 'm6':['m6','',[3,9,14],MI,...bM6], 'm(maj7)':['mΔ7','',[3,11,14],MI,...bMM],
  'm7b5':['ø7','',[3,6,10],DI,...bHalf], 'm9b5':['ø9','',[3,6,10,14],DI,...bHalf], 'dim7':['°7','',[3,6,9],DI,...bDim]
 };
 const KEYS=['C','D♭','D','E♭','E','F','G♭','G','A♭','A','B♭','B'];
@@ -414,10 +445,11 @@ const noteName=m=>KEYS[mod(m)]+(Math.floor(m/12)-1);
 function chordsIn(p,dir,key,tier){
   return p[dir].chords.map(c=>{const q=c[2+tier],root=mod(key+c[0]);
     return {root,q,roman:c[1],name:p.id==='coltrane-changes'?KEYS[root]:spell(key,c[0],c[1],keyName(p,key)),   // three-tonic charts read easier in flats
-      pedal:!!p.pedal,bass:p.pedal?key:root,slash:p.pedal&&c[0]?KEYS[key]:''}});
+      line:p.id==='minor-lines'&&dir==='up',pedal:!!p.pedal,bass:p.pedal?key:root,slash:p.pedal&&c[0]?KEYS[key]:''}});
 }
 // Rootless voicing between F3 and C5: tries every inversion and keeps the one that moves least from the previous chord
 function voice(ch,prev){
+  if(ch.line){let m=50;while(mod(m)!==mod(ch.root+3))m++;return Q[ch.q][2].map(i=>m+i-3)}   // same shape every time, so the falling inner voice is easy to hear
   let best=null,cost=1e9;
   const opts=Q[ch.q][2].map(i=>{const o=[];for(let m=53;m<=72;m++)if(mod(m)===mod(ch.root+i))o.push(m);return o});
   (function go(i,v){
@@ -508,7 +540,7 @@ function bassPart(ch,next,len,feel,energy,mem,bar=0,at=0){
 /* Twelve triplet ticks to a bar, three to a beat. Each hit is [tick, length in ticks, loudness].
    Tick 2 of a beat is the swung upbeat, tick 1.5 is a straight upbeat (bossa). */
 // feel: [name, a good starting tempo]
-const FEELS={swing:['Swing',120],two:['Two-feel',100],ballad:['Ballad',66],waltz:['Jazz waltz',138],shuffle:['Shuffle',112],bossa:['Bossa',126],afro:['Afro-Cuban',176],funk:['Funk',100],second:['Second line',184],afrobeat:['Afrobeat',108]};
+const FEELS={swing:['Swing',120],two:['Two-feel',100],ballad:['Ballad',66],waltz:['Jazz waltz',138],shuffle:['Shuffle',112],bossa:['Bossa',126],afro:['Afro-Cuban',176],funk:['Funk',100],second:['Second line',184],afrobeat:['Afrobeat',114]};
 const barLen=f=>f==='waltz'?3:4, STRAIGHT={bossa:1.5,afro:1.5,funk:1.5,afrobeat:1.5,second:1.74};   // where the upbeat sits. Second line falls between straight and swung
 const CH=[[0,4.2,.8],[5,1.5,.95]], PU=[[5,1.5,.85],[11,4,.95]];
 const PHRASES=[ // by energy
@@ -547,17 +579,14 @@ const GROOVE={
   {kick:['X..xx...','X..x..X.'],snare:['XggXggXg','ggXgXgR-'],bass:['r--t--f-','r--t--f-'],piano:['X-.X..X.','..X.X..X']},
   {kick:['X...x..x','X..x..X.'],snare:['gXgXggXg','gXggXgR-'],bass:['r--t--f-','r-f-o-a-'],piano:['.xX..X-.','..X..X-.']},
   {kick:['X..x..x.','X...x.X.'],snare:['XgXggXgg','gXgXgXR-'],bass:['r--r--f-','r--f-sfa'],piano:['XxxX.xX.','.xX.Xx.X']}],
- afrobeat:[
-  {kick:['X... ..X. .... ..x.','X... ..X. x... ..x.'],snare:['.... x... .... x..g','.... x... .g.. x..g'],hat:['x.x. x.x. x.x. x.o.','x.x. x.x. x.x. x.o.'],
-   bass:['r-.. ..r. f-.. ....','r-.. ..r. f-s- ....'],piano:['..X. ..X. .... ..x.','..X. ..X. ..x. ....']},
-  {kick:['X..x ..X. x.X. ..x.','X... .xX. x.X. ..x.'],snare:['.g.. X..x .g.. x..X','.g.. X..x .... X.gx'],hat:['x.xx x.o. x.xx x.o.','x.xx x.o. x.xx x.xo'],
-   bass:['r-.r ..o. s-f. ..r.','r-.r ..o. s-f. s-a.'],piano:['..xX ..X. ..x. X...','..xX ..X. .x.X ..X-']},
-  {kick:['X.X. ..x. .xX. ..x.','X.X. ..x. .xX. .x..'],snare:['.g.x ..g. X..x .g..','.g.x ..g. X..x .gX.'],hat:['x.xx o.xx x.xx o.xx','x.xx o.xx x.xx x.o.'],
-   bass:['r... f.r. ..s. o-..','r... f.r. ..s. f-a-'],piano:['x..x ..X. .x.. X-..','x..x ..X. x..X ..X.']}]};
-const STICKS='x..x ..x. ..x. x...', HANDS=['h.h. s.h. h.cc h.t.','h.h. s.h. h.c. c.t.'];   // afrobeat percussion: the stick pattern, then the congas (heel, slap, conga, tumba)
+ // After Tony Allen with Fela Kuti. Drums are the same at every energy, only louder or softer
+ afrobeat:[0,1].map(busy=>({kick:['X..x ..X. x... .x..','X... ..X. x.X. ....'],snare:['..g. X.gg ..g. X..g','..g. X..g .g.. X.g.'],hat:['xxox xxox xxox xxox','xxox xxox xxox xxox'],
+   sticks:['x..x ..x. ..x. x...','..x. .x.. x..x ..x.'],hands:['.... ..s. .... c.t.','.... ..s. ..cc ....'],
+   bass:busy?['r..r ..o. s... .r..','r... ..o. s.f. ..a.']:['r-.. ..r. f-.. ....','r-.. ..r. s-f- ....'],piano:busy?['..X. .x.. ...X ..x.','..X. .x.. x..X ..X.']:['..X. .... ...x ....','..X. .... x... ..x.']}))};
 const groove=(feel,energy,bar)=>{const g=GROOVE[feel];return energy?g[1+(bar>>3)%(g.length-1)]:g[0]};
-// A grid as [tick, length, symbol]
-const grid=(s,feel)=>{s=s.replace(/ /g,'');const u=12/s.length,out=[];for(let i=0;i<s.length;i++)if(!'.-'.includes(s[i])){let n=1;while(s[i+n]==='-')n++;out.push([i*u+(feel==='second'&&i%2?STRAIGHT.second-1.5:0),n*u-.1,s[i]])}return out};
+// A grid as [tick, length, symbol]. Every other step can sit late: a lot for second line, a little (55% swing) for afrobeat
+const LATE={second:STRAIGHT.second-1.5,afrobeat:.075};
+const grid=(s,feel)=>{s=s.replace(/ /g,'');const u=12/s.length,out=[];for(let i=0;i<s.length;i++)if(!'.-'.includes(s[i])){let n=1;while(s[i+n]==='-')n++;out.push([i*u+(i%2&&LATE[feel]||0),n*u-.1,s[i]])}return out};
 const LOUD={X:.95,x:.75,g:.38,o:.7};
 // Phrases for a bar with two chords: every one of these plays both. A hit on tick 5 is the second chord, pushed early
 const SPLIT={
@@ -580,7 +609,7 @@ const FILLS=[[[6,'snare',.5],[8,'snare',.6],[9,'tomh',.7],[11,'toml',.8]],[[6,'t
 
 // Decide one bar of drums: [[tick, instrument, loudness]]
 function drumBar({feel,energy,bar,fill,brushes,bpb},mem){
-  let d=[]; const hit=(t,i,v)=>d.push([t,i,v]), crash=mem.crash; mem.crash=false;
+  let d=[]; const hit=(t,i,v,ms)=>d.push([t,i,v,ms]), crash=mem.crash; mem.crash=false;
   if(feel==='afro'){
     CLAVE[bar%2].forEach(t=>hit(t,'clave',.75)); CASCARA[bar%2].forEach(t=>hit(t,energy===2?'cowbell':'stick',.6));
     if(energy===2)[0,3,6,9].forEach(t=>hit(t,'bell',.4));
@@ -599,20 +628,27 @@ function drumBar({feel,energy,bar,fill,brushes,bpb},mem){
   }
   if(GROOVE[feel]){
     const g=groove(feel,energy,bar), k=bar%2, f=fill&&energy, from=f?6:12, on=(row,fn)=>grid(row,feel).filter(([t])=>t<from).forEach(fn);
+    if(feel==='afrobeat'){            // the last number is milliseconds ahead of (-) or behind the beat
+      const lift=[.88,.96,1.04][energy];
+      on(g.kick[k],([t,,c])=>hit(t,'kick',(c==='X'?.68:.5)*lift,0));
+      on(g.snare[k],([t,,c])=>c==='X'?hit(t,'snare',.92*lift,8):hit(t,'ghost',.33+rnd()*.07,2));
+      on(g.hat[k],([t,,c])=>c==='o'?hit(t,'open',.72*lift,-5):hit(t,'closed',(.66+rnd()*.08)*lift,0));
+      grid(g.sticks[k],feel).forEach(([t])=>hit(t,'clave',.85*lift,-5));
+      for(let t=0;t<12;t+=1.5)hit(t,'shaker',t%3?.95:.6,0);
+      if(energy===2)on(g.hands[k],([t,,c])=>hit(t,{s:'slap',c:'conga',t:'tumba'}[c],.55,0));
+      if(f){grid('.... .... X.gX g.XX',feel).forEach(([t,,c],n)=>hit(t,c==='g'?'ghost':['snare','snare','tomh','tomh','toml','toml','snare'][n],c==='g'?.45:.68,2));hit(9,'kick',.6,0);mem.crash=true}
+      if(crash)hit(0,'sizzle',.5,0);
+      return d;
+    }
     const roll=(a,b,v)=>{for(let t=a,i=0;t<b-.01;t+=.5,i++)hit(t,i?'ghost':'snare',v*(.55+.45*(t-a)/(b-a)))};
     on(g.kick[k],([t,,c])=>hit(t,'kick',LOUD[c]*(feel==='second'?.72:.68)));
-    on(g.snare[k],([t,,c])=>{if(c==='R')roll(t,t+3,.62);else if(c!=='g')hit(t,'snare',LOUD[c]*(feel==='funk'?1.05:feel==='second'?.7:.66));else if(rnd()<.85)hit(t,'ghost',.3+.06*energy+rnd()*.1)});
+    on(g.snare[k],([t,,c])=>{if(c==='R')roll(t,t+3,.62);else if(c!=='g')hit(t,'snare',LOUD[c]*(feel==='funk'?1.05:.7));else if(rnd()<.85)hit(t,'ghost',.3+.06*energy+rnd()*.1)});
     if(g.hat){on(g.hat[k],([t,,c])=>hit(t,c==='o'?'open':'closed',LOUD[c]*(t%3?.85:1)));if(feel==='funk'&&energy===2)for(let t=.75;t<from;t+=1.5)hit(t,'closed',.4)}
     if(feel==='second'){
       hit(3,'pedal',.7);if(!f)hit(9,'pedal',.7);
       if(k&&!f&&energy){hit(9,'sizzle',.32+.08*energy)}                       // the big four: everything leans on beat 4 of the second bar
       if(energy===2)on('x.xx.xx.',([t])=>hit(t,'cowbell',.5));
       if(f){roll(6,12,.8);hit(6,'kick',.6);hit(9,'kick',.75)}
-    }else if(feel==='afrobeat'){
-      grid(STICKS).forEach(([t])=>hit(t,'clave',.5)); for(let t=0;t<12;t+=energy?.75:1.5)hit(t,'shaker',t%3?t%1.5?.4:.6:.85);
-      if(energy)on(HANDS[k],([t,,c])=>hit(t,{h:'heel',s:'slap',c:'conga',t:'tumba'}[c],c==='h'?.4:.7));
-      if(energy===2)[0,3,6,9].forEach(t=>hit(t,'cowbell',.55));
-      if(f)[[6,'snare',.55],[6.75,'ghost',.5],[7.5,'tomh',.6],[8.25,'snare',.6],[9,'toml',.7],[9.75,'tomh',.6],[10.5,'snare',.7],[10.5,'kick',.6]].forEach(x=>d.push(x));
     }else if(f)pickOne([[[6,'snare',.6],[6.75,'ghost',.5],[7.5,'snare',.65],[9,'snare',.75],[9.75,'tomh',.6],[10.5,'toml',.7],[11.25,'kick',.6]],[[6,'kick',.6],[7.5,'snare',.65],[8.25,'snare',.6],[9,'tomh',.7],[9.75,'toml',.65],[10.5,'snare',.75],[11.25,'snare',.8]]]).forEach(x=>d.push(x));
     if(f)mem.crash=true; if(crash)hit(0,'sizzle',.55);
     return d;
@@ -697,7 +733,7 @@ function beatEvents(o,mem){
     mem.line.filter(x=>x.beat===beat).forEach(x=>ev.push({i:'bass',n:[x.n],tick:x.tick,dur:x.dur,vel:x.vel}));
   }
   if(stage===3){const two=bpb===3?barBeat===1:barBeat%2;ev.push({i:'ride',tick:0,vel:two?.95:.75});if(two)ev.push({i:'pedal',tick:0,vel:.8})}
-  if(full)mem.drums.forEach(([t,i,v])=>{if(Math.floor(t/3)===barBeat)ev.push({i,tick:t-base,vel:v,dur:3})});
+  if(full)mem.drums.forEach(([t,i,v,ms])=>{if(Math.floor(t/3)===barBeat)ev.push({i,tick:t-base,vel:v,dur:3,ms})});
   if(o.dyn)ev.forEach(e=>e.vel=Math.min(1.05,e.vel*o.dyn));
   return ev;
 }
@@ -803,11 +839,11 @@ class Band{
     else{const b=this.ctx.createBiquadFilter();b.type='bandpass';b.frequency.value=2600;b.Q.value=.5;s.buffer=this.noise;s.loop=true;s.connect(b);b.connect(v.e);v.add(s,rnd()*.5)}
     const L=this.live.hits=(this.live.hits||[]).filter(h=>h.end>this.ctx.currentTime);L.push(v);
   }
-  drum(i,t,vel){
-    if(i==='shaker'){this.hit(t,.1*vel,'bandpass',6500,.8,.022,this.drums);return}
+  drum(i,t,vel,choke=.13){      // choke: seconds until an open hi-hat closes
+    if(i==='shaker'){this.hit(t,.13*vel,'bandpass',6500,.8,.03,this.drums);return}
     if(i==='open'&&this.opt.kit==='rec'&&JR.buf.sizzle){       // an open hi-hat: the sizzle cymbal, thinned out and choked
       const z=this.turn('sizzle',JR.buf.sizzle),s=this.ctx.createBufferSource(),g=this.ctx.createGain(),hp=this.ctx.createBiquadFilter();hp.type='highpass';hp.frequency.value=5500;
-      g.gain.setValueAtTime(1.6*vel,t);g.gain.setTargetAtTime(0,t+.07,.035);s.buffer=z.b;s.connect(hp);hp.connect(g);g.connect(this.drums);s.start(t,z.o);s.stop(t+.35);this.track(s,t,.35);return}
+      g.gain.setValueAtTime(1.6*vel,t);g.gain.setTargetAtTime(0,t+Math.min(.16,choke*.8),.014);s.buffer=z.b;s.connect(hp);hp.connect(g);g.connect(this.drums);s.start(t,z.o);s.stop(t+.35);this.track(s,t,.35);return}
     const set=this.opt.kit==='rec'&&JR.buf[i];
     if(set){const half=set.length/2, z=(i==='ride'||i==='closed'||i==='kick'||i==='brush'||i==='conga')&&set.length>3?this.turn(i+(vel>.8),vel>.8?set.slice(half):set.slice(0,half)):this.turn(i,set);
       const s=this.ctx.createBufferSource(),g=this.ctx.createGain(),lp=this.ctx.createBiquadFilter();lp.type='lowpass';lp.frequency.value=4500+vel*13000;   // softer hits are darker
@@ -827,7 +863,7 @@ class Band{
     if(ev.i==='piano'||ev.i==='organ'){at+=j(3,14);const pd=(ev.sus??1)*(this.opt.sus??55)/100;this.cut('chord',at,.05+.3*pd);this.live.chord=ev.n.map((m,k)=>this[ev.i](m,at+j(0,7)+human*k*.002+k*(ev.roll||0),dur,Math.min(1,ev.vel*(1+human*(rnd()-.5)*.14)),ev.sus))}
     else if(ev.i==='bass'){at+=j(-2,6);this.cut('low',at,.05);this.live.low=ev.n.map(m=>this.upright(m,at,dur,ev.vel*(1+human*(rnd()-.5)*.1)))}
     else if(ev.i==='stir')this.stir(at,dur,ev.vel);
-    else this.drum(ev.i,at+(ev.i==='ride'?j(0,4):j(0,8)),ev.vel);
+    else this.drum(ev.i,at+(ev.ms!=null?human*ev.ms/1000+j(-2,2):ev.i==='ride'?j(0,4):j(0,8)),ev.vel,beat/4);
   }
   silence(t){for(const g of ['chord','low','hits'])this.cut(g,t)}
 }
@@ -838,7 +874,7 @@ class Band{
 const $=i=>document.getElementById(i), STORE='jazzroots.v4';
 const DEF={pattern:'major-ii-v-i',dir:'up',tier:1,cycle:'fourths',order:null,at:0,bpm:120,stage:4,feel:'swing',energy:1,shape:'build',hands:'auto',tempo:{},sus:55,comp:'mixed',sound:'grand',kit:'rec',bpc:4,passes:2,fpasses:0,count:true,roman:true,k:75,b:80,d:65,r:45};
 const CYCLES={fourths:['Cycle of 4ths: C, F, B♭',5],down:['Half steps down: C, B, B♭',-1],up:['Half steps up: C, D♭, D',1],whole:['Whole steps down: C, B♭, A♭',-2],thirds:['Minor 3rds up: C, E♭, G♭',3],random:['Random',0]};
-const CATS=[['blues','Blues, 12 bars'],['aaba','AABA, 32 bars'],['cycle4th','4ths and 5ths'],['chromatic','Half steps'],['stepwise','Stepwise'],['thirds','3rds and Coltrane'],['backdoor','Backdoor and pedal']];
+const CATS=[['blues','Blues, 12 bars'],['aaba','AABA, 32 bars'],['cycle4th','4ths and 5ths'],['chromatic','Half steps'],['turn','Turnarounds and minor lines'],['stepwise','Stepwise'],['thirds','3rds and Coltrane'],['backdoor','Backdoor and pedal']];
 const SOUNDS={grand:'Grand piano (recorded)',rhodes:'Rhodes (recorded)',ep:'Electric piano (synth)',organ:'Organ (synth)'};
 // all twelve keys; when a cycle closes early (whole steps, minor 3rds) it drops a half step and carries on
 function makeOrder(start,cycle){
@@ -848,6 +884,7 @@ function makeOrder(start,cycle){
 const S={...DEF,tempo:{}};try{Object.assign(S,JSON.parse(localStorage.getItem(STORE))||{})}catch(e){}
 if(!PATTERNS.some(p=>p.id===S.pattern))S.pattern=DEF.pattern;
 if(!S.tempo||typeof S.tempo!=='object')S.tempo={};
+if(S.tempo.afrobeat===108)delete S.tempo.afrobeat; if(S.feel==='afrobeat'&&S.bpm===108)S.bpm=114;   // the groove was rewritten at 114
 if(S.sound==='bell')S.sound='rhodes';   // the two Rhodes choices became one
 for(const [k,o] of [['cycle',CYCLES],['comp',COMP],['feel',FEELS],['sound',SOUNDS]])if(!o[S[k]])S[k]=DEF[k];
 if(!Array.isArray(S.order)||S.order.length!==12)S.order=makeOrder(0,S.cycle);
