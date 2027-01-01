@@ -876,7 +876,10 @@ class Band{
 {
 const $=i=>document.getElementById(i), STORE='jazzroots.v4';
 const DEF={pattern:'major-ii-v-i',dir:'up',tier:1,cycle:'fourths',order:null,at:0,bpm:120,stage:4,feel:'swing',energy:1,shape:'build',hands:'auto',tempo:{},sus:55,comp:'mixed',sound:'grand',kit:'rec',bpc:4,passes:2,fpasses:0,count:true,roman:true,k:75,b:80,d:65,r:45};
-const CYCLES={fourths:['Cycle of 4ths: C, F, B♭',5],down:['Half steps down: C, B, B♭',-1],up:['Half steps up: C, D♭, D',1],whole:['Whole steps down: C, B♭, A♭',-2],thirds:['Minor 3rds up: C, E♭, G♭',3],random:['Random',0]};
+// name, and semitones from one key to the next. Cycles that come back early carry on from a half step below the key they would repeat
+const CYCLES={fourths:['Cycle of 4ths: C, F, B♭',5],fifths:['Cycle of 5ths: C, G, D',7],up:['Half steps up: C, D♭, D',1],down:['Half steps down: C, B, B♭',-1],
+ wholeup:['Whole steps up: C, D, E',2],whole:['Whole steps down: C, B♭, A♭',-2],thirds:['Minor 3rds up: C, E♭, G♭',3],m3down:['Minor 3rds down: C, A, G♭',-3],
+ M3up:['Major 3rds up: C, E, A♭',4],M3down:['Major 3rds down: C, A♭, E',-4],random:['Random',0]};
 const CATS=[['blues','Blues, 12 bars'],['aaba','AABA, 32 bars'],['cycle4th','4ths and 5ths'],['chromatic','Half steps'],['turn','Turnarounds and minor lines'],['stepwise','Stepwise'],['thirds','3rds and Coltrane'],['backdoor','Backdoor and pedal']];
 const SOUNDS={grand:'Grand piano (recorded)',rhodes:'Rhodes (recorded)',ep:'Electric piano (synth)',organ:'Organ (synth)'};
 // all twelve keys; when a cycle closes early (whole steps, minor 3rds) it drops a half step and carries on

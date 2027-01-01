@@ -22,7 +22,7 @@ Priorities, unchanged from the iOS spec:
 | Song forms | Basic blues, jazz blues, minor blues, Bird blues, rhythm changes, modal AABA. Each opens in its usual key and has its own setting for choruses before a key change (starts on Stay) |
 | Patterns | 19 patterns in 6 groups, each with two versions |
 | Chord color | Basic 7ths, Standard, Altered |
-| Keys | 12, ordered by 4ths, half steps up or down, whole steps, minor 3rds, or random |
+| Keys | 12, ordered by 4ths, 5ths, or half steps, whole steps, minor 3rds or major 3rds in either direction, or random |
 | Key change | Automatic after 1, 2 or 4 times through, or never |
 | Band | Five steps: organ triads, piano, add bass, add ride, full band |
 | Feel | Swing, two-feel, ballad, jazz waltz, shuffle, bossa, Afro-Cuban, funk, second line, Afrobeat. Each remembers its own tempo |

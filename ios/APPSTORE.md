@@ -27,7 +27,7 @@ ROOT MOVEMENTS
 Nineteen patterns, each in two versions: ii-V-I and ii-V chains, turnarounds, tritone substitutions, minor lines, backdoor cadences, major-third cycles and more. Each one names standards that use it.
 
 ALL TWELVE KEYS
-Stay in one key, or let the band move through all twelve by 4ths, half steps, whole steps, minor 3rds or at random.
+Stay in one key, or let the band move through all twelve by 4ths, 5ths, half steps, whole steps, minor or major 3rds, or at random.
 
 A BAND THAT LISTENS TO THE FORM
 - Recorded grand piano, Rhodes, double bass and drums, with sticks or brushes
