@@ -1,6 +1,6 @@
 # Jazz Roots: Functional Specification and Version History
 
-**Platform:** Web app, on GitHub at `KCNJR/RootMotion`: `index.html`, with `samples-rhythm.js` and `samples-keys.js` beside it. Installs to the iPhone Home Screen and works offline. A native iPhone app is the eventual goal
+**Platform:** Web app, on GitHub at `KCNJR/RootMotion`: `index.html`, with `samples-rhythm.js` and `samples-keys.js` beside it. Installs to the iPhone Home Screen and works offline. The iPhone app in `ios/` wraps the same files
 **Owner:** Kevin Nortness
 **Updated:** Dec 30, 2026
 
@@ -113,6 +113,7 @@ The app is in labeled sections: 1 Patterns, 2 Harmony, 3 Rhythm, 4 Sound, 5 Tran
 | **V7 web** | Dec 31, 2026 | Six song forms with lead-sheet charts. Play and tempo stay pinned to the bottom of the screen |
 | **V7.1 web** | Dec 31, 2026 | End button and proper endings |
 | **V7.2 web** | Dec 31, 2026 | Piano never skips a chord, including bars with two |
+| **V8** | Jan 1, 2027 | Native iPhone project in `ios/`. Fonts are bundled, so nothing loads from outside |
 
 ### V6.1 Rhodes fix
 - The recording numbers its layers from hardest (1) to softest (5). V5 and V6 had them reversed, so gentle playing triggered a barky, Wurlitzer-like strike. V6.2 plays 4 for soft notes and 3 for louder ones.
@@ -142,7 +143,7 @@ The app is in labeled sections: 1 Patterns, 2 Harmony, 3 Rhythm, 4 Sound, 5 Tran
 | Instrument | Source | License |
 |---|---|---|
 | Grand piano | Salamander Grand Piano, Alexander Holm | CC BY 3.0, credit required |
-| Rhodes | jRhodes3d, Jeff Learman (1977 Mark I Stage 73) | CC BY 4.0 in the download's own license file, credit required. The sfzinstruments catalog page lists CC BY-NC (non-commercial), so confirm with the author before selling the app |
+| Rhodes | jRhodes3d, Jeff Learman (1977 Mark I Stage 73) | CC BY 4.0, credit required. The author changed it from non-commercial on Nov 22, 2026, and the license names apps as allowed |
 | Double bass | 1958 Rubner double bass, D. Smolken | CC0 |
 | Drums, sticks | Virtuosity Drums | CC0 |
 | Drums, brushes | Swirly Drums, Karoryfer | CC0 |

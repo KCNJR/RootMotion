@@ -14,6 +14,8 @@ It is a plain web app with no build step. `index.html` holds the whole app, and 
 
 Edit `index.html` and push. If you change a samples file, raise `VERSION` in `sw.js` so phones pick up the new one.
 
+The iPhone app is in [ios](ios/README.md).
+
 See [SPEC.md](SPEC.md) for features, musical rules and version history.
 
 ## Recordings

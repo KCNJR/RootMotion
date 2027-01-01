@@ -1,0 +1,375 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		A10000000000000000000001 /* index.html in Resources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000002 /* index.html */; };
+		A10000000000000000000003 /* samples-rhythm.js in Resources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000004 /* samples-rhythm.js */; };
+		A10000000000000000000005 /* samples-keys.js in Resources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000006 /* samples-keys.js */; };
+		A10000000000000000000007 /* fonts in Resources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000008 /* fonts */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		A10000000000000000000009 = {
+			isa = PBXContainerItemProxy;
+			containerPortal = A1000000000000000000000A /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = A1000000000000000000000B;
+			remoteInfo = JazzRoots;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		A1000000000000000000000C /* JazzRoots.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = JazzRoots.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		A1000000000000000000000D /* JazzRootsUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = JazzRootsUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		A1000000000000000000000E /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		A10000000000000000000002 /* index.html */ = {isa = PBXFileReference; lastKnownFileType = text.html; name = "index.html"; path = "../index.html"; sourceTree = SOURCE_ROOT; };
+		A10000000000000000000004 /* samples-rhythm.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; name = "samples-rhythm.js"; path = "../samples-rhythm.js"; sourceTree = SOURCE_ROOT; };
+		A10000000000000000000006 /* samples-keys.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; name = "samples-keys.js"; path = "../samples-keys.js"; sourceTree = SOURCE_ROOT; };
+		A10000000000000000000008 /* fonts */ = {isa = PBXFileReference; lastKnownFileType = folder; name = "fonts"; path = "../fonts"; sourceTree = SOURCE_ROOT; };
+/* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedRootGroup section */
+		A10000000000000000000013 /* JazzRoots */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = JazzRoots;
+			sourceTree = "<group>";
+		};
+		A10000000000000000000014 /* JazzRootsUITests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = JazzRootsUITests;
+			sourceTree = "<group>";
+		};
+/* End PBXFileSystemSynchronizedRootGroup section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		A10000000000000000000015 = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A10000000000000000000016 = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		A1000000000000000000001C = {
+			isa = PBXGroup;
+			children = (
+				A10000000000000000000013 /* JazzRoots */,
+				A10000000000000000000018 /* Player */,
+				A10000000000000000000014 /* JazzRootsUITests */,
+				A1000000000000000000000E /* Info.plist */,
+				A1000000000000000000001B /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		A10000000000000000000018 = {
+			isa = PBXGroup;
+			children = (
+				A10000000000000000000002 /* index.html */,
+				A10000000000000000000004 /* samples-rhythm.js */,
+				A10000000000000000000006 /* samples-keys.js */,
+				A10000000000000000000008 /* fonts */,
+			);
+			name = Player;
+			sourceTree = "<group>";
+		};
+		A1000000000000000000001B = {
+			isa = PBXGroup;
+			children = (
+				A1000000000000000000000C /* JazzRoots.app */,
+				A1000000000000000000000D /* JazzRootsUITests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		A1000000000000000000000B /* JazzRoots */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A10000000000000000000026;
+			buildPhases = (
+				A10000000000000000000027,
+				A10000000000000000000015,
+				A10000000000000000000029,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				A10000000000000000000013 /* JazzRoots */,
+			);
+			name = JazzRoots;
+			packageProductDependencies = (
+			);
+			productName = JazzRoots;
+			productReference = A1000000000000000000000C /* JazzRoots.app */;
+			productType = "com.apple.product-type.application";
+		};
+		A1000000000000000000002D /* JazzRootsUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A1000000000000000000002E;
+			buildPhases = (
+				A1000000000000000000002F,
+				A10000000000000000000016,
+				A10000000000000000000031,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				A1000000000000000000002C,
+			);
+			fileSystemSynchronizedGroups = (
+				A10000000000000000000014 /* JazzRootsUITests */,
+			);
+			name = JazzRootsUITests;
+			packageProductDependencies = (
+			);
+			productName = JazzRootsUITests;
+			productReference = A1000000000000000000000D /* JazzRootsUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		A1000000000000000000000A /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 2600;
+				LastUpgradeCheck = 2600;
+				TargetAttributes = {
+					A1000000000000000000000B = {
+						CreatedOnToolsVersion = 26.0;
+					};
+					A1000000000000000000002D = {
+						CreatedOnToolsVersion = 26.0;
+						TestTargetID = A1000000000000000000000B;
+					};
+				};
+			};
+			buildConfigurationList = A10000000000000000000038;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = A1000000000000000000001C;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = A1000000000000000000001B /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				A1000000000000000000000B /* JazzRoots */,
+				A1000000000000000000002D /* JazzRootsUITests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		A10000000000000000000029 = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A10000000000000000000001 /* index.html in Resources */,
+				A10000000000000000000003 /* samples-rhythm.js in Resources */,
+				A10000000000000000000005 /* samples-keys.js in Resources */,
+				A10000000000000000000007 /* fonts in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A10000000000000000000031 = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		A10000000000000000000027 = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A1000000000000000000002F = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		A1000000000000000000002C = {
+			isa = PBXTargetDependency;
+			target = A1000000000000000000000B /* JazzRoots */;
+			targetProxy = A10000000000000000000009;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		A10000000000000000000048 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 1.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		A10000000000000000000049 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = "";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 1.0;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		A1000000000000000000004A /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				INFOPLIST_FILE = Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "Jazz Roots";
+				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.music";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIStatusBarStyle = UIStatusBarStyleLightContent;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = UIInterfaceOrientationPortrait;
+				INFOPLIST_KEY_UIUserInterfaceStyle = Dark;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				PRODUCT_BUNDLE_IDENTIFIER = com.kevinnortness.jazzroots;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+			};
+			name = Debug;
+		};
+		A1000000000000000000004B /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				INFOPLIST_FILE = Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "Jazz Roots";
+				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.music";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIStatusBarStyle = UIStatusBarStyleLightContent;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = UIInterfaceOrientationPortrait;
+				INFOPLIST_KEY_UIUserInterfaceStyle = Dark;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				PRODUCT_BUNDLE_IDENTIFIER = com.kevinnortness.jazzroots;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+			};
+			name = Release;
+		};
+		A1000000000000000000004C /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				PRODUCT_BUNDLE_IDENTIFIER = com.kevinnortness.jazzroots.uitests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				TEST_TARGET_NAME = JazzRoots;
+			};
+			name = Debug;
+		};
+		A1000000000000000000004D /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				PRODUCT_BUNDLE_IDENTIFIER = com.kevinnortness.jazzroots.uitests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				TEST_TARGET_NAME = JazzRoots;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		A10000000000000000000038 /* Build configuration list for PBXProject "JazzRoots" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A10000000000000000000048 /* Debug */,
+				A10000000000000000000049 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		A10000000000000000000026 /* Build configuration list for PBXNativeTarget "JazzRoots" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A1000000000000000000004A /* Debug */,
+				A1000000000000000000004B /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		A1000000000000000000002E /* Build configuration list for PBXNativeTarget "JazzRootsUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A1000000000000000000004C /* Debug */,
+				A1000000000000000000004D /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+
+	};
+	rootObject = A1000000000000000000000A /* Project object */;
+}

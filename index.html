@@ -13,8 +13,14 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Jazz Roots">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,500;0,600;1,500&family=Figtree:wght@400;500;600;700&display=swap">
 <style>
+@font-face{font-family:'Bodoni Moda';font-style:normal;font-weight:500;font-display:swap;src:url(fonts/bodoni-moda-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'Bodoni Moda';font-style:normal;font-weight:600;font-display:swap;src:url(fonts/bodoni-moda-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:'Bodoni Moda';font-style:italic;font-weight:500;font-display:swap;src:url(fonts/bodoni-moda-latin-500-italic.woff2) format('woff2')}
+@font-face{font-family:'Figtree';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/figtree-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Figtree';font-style:normal;font-weight:500;font-display:swap;src:url(fonts/figtree-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'Figtree';font-style:normal;font-weight:600;font-display:swap;src:url(fonts/figtree-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:'Figtree';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/figtree-latin-700-normal.woff2) format('woff2')}
 :root{color-scheme:dark;--bg:#151110;--ink:#efe5da;--soft:#b3a59a;--line:#efe5da26;--lift:#efe5da0d;--lamp:#f0b78c;--on:#26130c;--blue:#9cbccb}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
@@ -34,6 +40,11 @@ input[type=range]::-webkit-slider-runnable-track{height:2px;background:#efe5da47
 input[type=range]::-moz-range-track{height:2px;background:#efe5da47}
 input[type=range]::-webkit-slider-thumb{appearance:none;width:18px;height:18px;margin-top:-8px;border-radius:50%;background:var(--lamp)}
 input[type=range]::-moz-range-thumb{width:18px;height:18px;border:0;border-radius:50%;background:var(--lamp)}
+/* keeps the clock readable when the page scrolls under an iPhone's status bar */
+body::before{content:'';position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:linear-gradient(#2a1513f2,#2a1513b3);z-index:9}
+/* inside the iPhone app */
+html.app{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+@media (hover:none){.keysonly{display:none}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -179,8 +190,8 @@ footer{color:var(--soft);font-size:15px;padding-top:0!important;padding-bottom:c
 <section class="band"><div class="in"><h2 class="t">Forms and patterns</h2><div id="lib"></div></div></section>
 </main>
 <footer class="band"><div class="in">
-<p>Space plays and stops, and E finishes with an ending. Left and right arrows change key. Click a chord to hear it.</p>
-<p>Recordings, trimmed, retuned and equalized for this app: <a href="https://github.com/sfzinstruments/SalamanderGrandPiano">Salamander Grand Piano</a> by Alexander Holm (CC BY 3.0), <a href="https://github.com/sfzinstruments/jlearman.jRhodes3d">jRhodes3d</a> by Jeff Learman (CC BY 4.0), <a href="https://github.com/sfzinstruments/dsmolken.double-bass">1958 Rubner double bass</a> by D. Smolken, <a href="https://github.com/sfzinstruments/virtuosity_drums">Virtuosity Drums</a>, <a href="https://github.com/sfzinstruments/karoryfer.swirly-drums">Swirly Drums</a> brushes and <a href="https://github.com/sgossner/VCSL">VCSL</a> percussion (all public domain, CC0).</p>
+<p>Tap a chord to hear it. While the band plays, tap one to jump there. <span class="keysonly">Space plays and stops, E finishes with an ending, and the left and right arrows change key.</span></p>
+<p>Recordings, trimmed, retuned and equalized for this app: <a href="https://github.com/sfzinstruments/SalamanderGrandPiano">Salamander Grand Piano</a> by Alexander Holm (<a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>), <a href="https://github.com/sfzinstruments/jlearman.jRhodes3d">jRhodes3d</a> by Jeff Learman (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>), <a href="https://github.com/sfzinstruments/dsmolken.double-bass">1958 Rubner double bass</a> by D. Smolken, <a href="https://github.com/sfzinstruments/virtuosity_drums">Virtuosity Drums</a>, <a href="https://github.com/sfzinstruments/karoryfer.swirly-drums">Swirly Drums</a> brushes and <a href="https://github.com/sgossner/VCSL">VCSL</a> percussion (all public domain, CC0).</p>
 </div></footer>
 
 <script>
@@ -782,6 +793,7 @@ const pat=()=>PATTERNS.find(p=>p.id===S.pattern), keyAt=i=>S.order[((i%12)+12)%1
 let ctx=null,band=null,playing=false,T=0,pos=null,mem={},queue=[],shown={c:0,beat:-1},ticker=null,ending=false;
 function audio(){
   if(!ctx){ctx=new (window.AudioContext||window.webkitAudioContext)({latencyHint:'interactive'});band=new Band(ctx,S);
+    ctx.onstatechange=()=>{if(ctx.state==='interrupted'&&playing)stop()};   // an iPhone took the sound away, for a call or an alarm
     try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}}   // lets an iPhone play with its silent switch on
   if(ctx.state!=='running')ctx.resume();
 }
@@ -873,10 +885,13 @@ function drawNow(){
   document.querySelectorAll('#beats i').forEach((b,i)=>{b.classList.toggle('on',i===shown.beat);b.hidden=i>=bpb()});
   const p=shown.v?shown:preview(Math.min(shown.c,chords().length-1));drawKeys(p.v,p.low);
 }
+// Inside the iPhone app, Swift keeps the screen on and calls JazzRoots.stop() for phone calls, unplugged headphones and leaving the app
+const tellApp=()=>{try{window.webkit?.messageHandlers?.jazz?.postMessage({playing})}catch(e){}};
+window.JazzRoots={stop:()=>{if(playing)stop()}};
 // Keep the phone's screen on while the band plays
 let awake=null;async function wake(on){try{if(on&&!awake){awake=await navigator.wakeLock.request('screen');awake.addEventListener('release',()=>{awake=null});if(!playing)awake?.release()}else if(!on)awake?.release()}catch(e){}}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&playing){ctx.resume();wake(true)}});
-function drawPlay(){wake(playing);$('play').textContent=playing?'Stop':'Play';$('end').hidden=!playing;$('end').textContent=ending?'Ending':'End';$('end').setAttribute('aria-pressed',ending);$('top').classList.toggle('live',playing)}
+function drawPlay(){wake(playing);tellApp();$('play').textContent=playing?'Stop':'Play';$('end').hidden=!playing;$('end').textContent=ending?'Ending':'End';$('end').setAttribute('aria-pressed',ending);$('top').classList.toggle('live',playing)}
 let loaded='Loading recordings. The synth plays until they’re ready.';
 function draw(){
   const p=pat(),v=p[S.dir],L=chords(),n=L.length;
@@ -940,6 +955,6 @@ draw();
 JR.file('samples-rhythm.js').then(()=>JR.file('samples-keys.js')).then(()=>{loaded='';draw()},()=>{loaded='The recordings couldn’t load, so the synth is playing. Keep the two samples files beside this page.';draw()});
 }
 </script>
-<script>if('serviceWorker' in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('sw.js').catch(()=>{})</script>
+<script>if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{})</script>
 </body>
 </html>
