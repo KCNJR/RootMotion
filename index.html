@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Jazz Roots</title>
-<meta name="claude:search" content="Jazz Roots is a jazz harmony practice app with a built-in backing band. Pick a song form (basic, jazz, minor or Bird blues, rhythm changes, modal AABA) or a root-motion pattern such as ii-V-I or Coltrane changes, choose a key, tempo and feel (swing, ballad, waltz, bossa, Afro-Cuban and more), and play along with recorded piano, upright bass and jazz drums through all twelve keys. Dark smoky club look with lamp-lit chord cards, a lit piano keyboard and a twelve-key lead sheet. Similar to a play-along or iReal-style accompaniment tool.">
+<meta name="claude:search" content="Jazz Roots is a jazz harmony practice app with a built-in backing band. Pick a song form (basic, jazz, minor or Bird blues, rhythm changes, modal AABA) or a root-motion pattern such as ii-V-I or Coltrane changes, choose a key, tempo and feel (swing, ballad, waltz, bossa, Afro-Cuban, funk, second line, Afrobeat and more), and play along with recorded piano, upright bass and jazz drums through all twelve keys. Dark smoky club look with lamp-lit chord cards, a lit piano keyboard and a twelve-key lead sheet. Similar to a play-along or iReal-style accompaniment tool.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
@@ -454,8 +454,9 @@ function walk3(ch,r,n){
       const g=d=>d===0?6:d<3?.2:d<=5?.3:d===7?.8:d*.5, c=g(Math.abs(a-r))+g(Math.abs(p-a))+w+(tones.includes(mod(a-ch.root))?0:.9)+rnd()*1.8; if(c<cost){cost=c;best=[r,a,p]}}}
   return best;
 }
-// The whole bass part for one chord: [{beat, tick, n, dur, vel}]. feel is a bass style: swing, two, waltz, bossa or afro
-function bassPart(ch,next,len,feel,energy,mem){
+// The whole bass part for one chord: [{beat, tick, n, dur, vel}]. feel is a bass style: swing, two, waltz, bossa, afro or a groove.
+// bar and at say where in the music the chord starts, so a riff stays lined up with the drums
+function bassPart(ch,next,len,feel,energy,mem,bar=0,at=0){
   const walks=feel==='swing'||feel==='shuffle', r=mem.bt!=null&&(mod(mem.bt)===ch.bass||(mem.tone&&walks))?mem.bt:nearRoot(ch.bass,38);
   // when a chord stays for another bar, a walking line may start that bar on its 3rd or 5th instead of the root
   const stay=walks&&len===4&&!ch.pedal&&next.root===ch.root&&next.q===ch.q&&rnd()<.6;
@@ -463,6 +464,15 @@ function bassPart(ch,next,len,feel,energy,mem){
   const out=[], early=mem.tum; mem.bt=n; mem.tone=stay; mem.tum=false;
   const add=(beat,n,dur=2.95,vel=.9,tick=0)=>out.push({beat,tick,n,dur,vel});
   const five=ch.pedal?7:Q[ch.q][4][2], f=r+five<=45?r+five:r+five-12<28?r+five:r+five-12;
+  if(GROOVE[feel]){
+    const Tn=Q[ch.q][4], g=groove(feel,energy,bar).bass, oct=r+12<=50?r+12:r, seven=r+Tn[3]<=48?r+Tn[3]:r+Tn[3]-12, lead=Math.abs(n-1-r)<Math.abs(n+1-r)&&n>28?n-1:n+1;
+    const to={r,o:oct,f,s:ch.pedal?f:seven<28?f:seven,t:ch.pedal?f:r+Tn[1]};
+    for(let b=0;b<len;b++){const w=at+b, row=grid(g[(bar+(w>>2))%2],feel);
+      if(!b&&!row.some(([t])=>t===w%4*3))add(0,r,1.4,.95);                 // a new chord always starts on its root
+      for(const [t,l,c] of row)if(Math.floor(t/3)===w%4){const first=!b&&t%3===0;
+        add(b,first?r:c==='a'?(b===len-1&&!ch.pedal?lead:f):to[c],l,first?.97:c==='r'||c==='o'?.86:.78,t%3)}}
+    return out;
+  }
   if(feel==='bossa'||(feel==='afro'&&len===2)){
     if(len===2){add(0,r,4.3,.95);add(1,n,1.45,.7,1.5);return out}
     for(let b=0;b<len;b+=4){const last=b+4>=len;
@@ -496,8 +506,8 @@ function bassPart(ch,next,len,feel,energy,mem){
 /* Twelve triplet ticks to a bar, three to a beat. Each hit is [tick, length in ticks, loudness].
    Tick 2 of a beat is the swung upbeat, tick 1.5 is a straight upbeat (bossa). */
 // feel: [name, a good starting tempo]
-const FEELS={swing:['Swing',120],two:['Two-feel',100],ballad:['Ballad',66],waltz:['Jazz waltz',138],shuffle:['Shuffle',112],bossa:['Bossa',126],afro:['Afro-Cuban',176]};
-const barLen=f=>f==='waltz'?3:4, STRAIGHT={bossa:1,afro:1};
+const FEELS={swing:['Swing',120],two:['Two-feel',100],ballad:['Ballad',66],waltz:['Jazz waltz',138],shuffle:['Shuffle',112],bossa:['Bossa',126],afro:['Afro-Cuban',176],funk:['Funk',100],second:['Second line',184],afrobeat:['Afrobeat',108]};
+const barLen=f=>f==='waltz'?3:4, STRAIGHT={bossa:1.5,afro:1.5,funk:1.5,afrobeat:1.5,second:1.74};   // where the upbeat sits. Second line falls between straight and swung
 const CH=[[0,4.2,.8],[5,1.5,.95]], PU=[[5,1.5,.85],[11,4,.95]];
 const PHRASES=[ // by energy
  [[[0,5,.65]],[[5,4,.7]],CH,[[11,5,.75]],[[3,5,.65]],[[0,4,.65],[8,3,.6]]],
@@ -517,6 +527,36 @@ const MONTUNO=[
  [[[3,2.5,.7],[6,2.5,.7],[10.5,4,.8]],[[4.5,2.5,.75],[10.5,3,.8]]],
  [[[0,1.4,.8],[3,1.4,.75],[4.5,1.3,.85],[7.5,1.3,.8],[10.5,2.6,.92]],[[1.5,1.4,.8],[4.5,1.4,.85],[7.5,1.4,.85],[10.5,1.4,.95]]]];
 const CLAVE=[[3,6],[0,4.5,9]], CASCARA=[[1.5,3,6,10.5],[0,4.5,9]];
+// The groove feels are written as grids: 16 steps to a bar, or 8 for second line. Each row is a two-bar phrase, spaces are ignored.
+// X loud, x medium, g ghost note, o open hi-hat, R press roll, - hold. Bass: r root, t third, f fifth, s seventh, o octave, a leads into the next chord
+// The first groove in each list is for laid back. The others take turns, eight bars each, so the riff stays put long enough to settle in
+const GROOVE={
+ funk:[
+  {kick:['X... .... X.x. ....','X... ..x. X... ....'],snare:['.... X... .... X...','.... X... .... X..g'],hat:['X.x. X.x. X.x. X.x.','X.x. X.x. X.x. X.x.'],
+   bass:['r--. .... r-f. ....','r--. ..r. r-.. f-a-'],piano:['.... X--. .... ..x-','.... X--. ..x. ....']},
+  {kick:['X.x. ...x ..X. ....','X.x. ...x ..X. .x..'],snare:['.... X..g .g.. X..g','.... X..g .g.. X..g'],hat:['X.x. X.x. X.x. X.x.','X.x. X.x. X.x. X.o.'],
+   bass:['r.r. ...r ..o. s.f.','r.r. ...r ..o. s.fa'],piano:['.... x..X .... x...','.... x..X ..x. ..X-']},
+  {kick:['X... ..x. .xX. ....','X... ..x. .xX. ...x'],snare:['.... X..g .g.. X...','.... X..g .g.. X.g.'],hat:['X.xx X.xx X.xx X.xx','X.xx X.xx X.xx X.o.'],
+   bass:['r--. ..r. .sr- ....','r--. ..r. .sr- f-a.'],piano:['..X. .... x..X ....','..X. ...x ..X. ..X.']},
+  {kick:['X..X .... ..X. .x..','X..X .... ..X. ....'],snare:['.... X.g. .g.. X..g','.... X.g. .g.. X..g'],hat:['X.x. X.o. X.x. X.x.','X.x. X.o. X.x. X.x.'],
+   bass:['r..r ..o. ..s. f...','r..r ..o. ..s. f.a.'],piano:['x..X .... .x.X ....','x..X .... .x.X ..x.']}],
+ second:[
+  {kick:['X...x...','X...x.X.'],snare:['x.gx.gx.','g.x.x.R-'],bass:['r---f---','r---f-a-'],piano:['X---..x-','..X---..']},
+  {kick:['X..xx...','X..x..X.'],snare:['XggXggXg','ggXgXgR-'],bass:['r--t--f-','r--t--f-'],piano:['X-.X..X.','..X.X..X']},
+  {kick:['X...x..x','X..x..X.'],snare:['gXgXggXg','gXggXgR-'],bass:['r--t--f-','r-f-o-a-'],piano:['.xX..X-.','..X..X-.']},
+  {kick:['X..x..x.','X...x.X.'],snare:['XgXggXgg','gXgXgXR-'],bass:['r--r--f-','r--f-sfa'],piano:['XxxX.xX.','.xX.Xx.X']}],
+ afrobeat:[
+  {kick:['X... ..X. .... ..x.','X... ..X. x... ..x.'],snare:['.... x... .... x..g','.... x... .g.. x..g'],hat:['x.x. x.x. x.x. x.o.','x.x. x.x. x.x. x.o.'],
+   bass:['r-.. ..r. f-.. ....','r-.. ..r. f-s- ....'],piano:['..X. ..X. .... ..x.','..X. ..X. ..x. ....']},
+  {kick:['X..x ..X. x.X. ..x.','X... .xX. x.X. ..x.'],snare:['.g.. X..x .g.. x..X','.g.. X..x .... X.gx'],hat:['x.xx x.o. x.xx x.o.','x.xx x.o. x.xx x.xo'],
+   bass:['r-.r ..o. s-f. ..r.','r-.r ..o. s-f. s-a.'],piano:['..xX ..X. ..x. X...','..xX ..X. .x.X ..X-']},
+  {kick:['X.X. ..x. .xX. ..x.','X.X. ..x. .xX. .x..'],snare:['.g.x ..g. X..x .g..','.g.x ..g. X..x .gX.'],hat:['x.xx o.xx x.xx o.xx','x.xx o.xx x.xx x.o.'],
+   bass:['r... f.r. ..s. o-..','r... f.r. ..s. f-a-'],piano:['x..x ..X. .x.. X-..','x..x ..X. x..X ..X.']}]};
+const STICKS='x..x ..x. ..x. x...', HANDS=['h.h. s.h. h.cc h.t.','h.h. s.h. h.c. c.t.'];   // afrobeat percussion: the stick pattern, then the congas (heel, slap, conga, tumba)
+const groove=(feel,energy,bar)=>{const g=GROOVE[feel];return energy?g[1+(bar>>3)%(g.length-1)]:g[0]};
+// A grid as [tick, length, symbol]
+const grid=(s,feel)=>{s=s.replace(/ /g,'');const u=12/s.length,out=[];for(let i=0;i<s.length;i++)if(!'.-'.includes(s[i])){let n=1;while(s[i+n]==='-')n++;out.push([i*u+(feel==='second'&&i%2?STRAIGHT.second-1.5:0),n*u-.1,s[i]])}return out};
+const LOUD={X:.95,x:.75,g:.38,o:.7};
 // Phrases for a bar with two chords: every one of these plays both. A hit on tick 5 is the second chord, pushed early
 const SPLIT={
  swing:[[[[0,5,.65],[6,5,.6]],[[0,4.2,.65],[5,5,.7]],[[0,5,.62],[8,3,.62]],[[3,2,.6],[6,5,.62]]],
@@ -553,6 +593,26 @@ function drumBar({feel,energy,bar,fill,brushes,bpb},mem){
     (bar%2?[3,7.5]:[0,4.5,9]).forEach(t=>hit(t,'stick',.7)); [0,4.5,6,10.5].forEach(t=>hit(t,'kick',t%6?.4:.6));
     if(energy===2){hit(3,'pedal',.6);hit(9,'pedal',.6)}
     if(fill&&energy){hit(9,'snare',.5);hit(10.5,'tomh',.6);mem.crash=true} if(crash)hit(0,'sizzle',.5);
+    return d;
+  }
+  if(GROOVE[feel]){
+    const g=groove(feel,energy,bar), k=bar%2, f=fill&&energy, from=f?6:12, on=(row,fn)=>grid(row,feel).filter(([t])=>t<from).forEach(fn);
+    const roll=(a,b,v)=>{for(let t=a,i=0;t<b-.01;t+=.5,i++)hit(t,i?'ghost':'snare',v*(.55+.45*(t-a)/(b-a)))};
+    on(g.kick[k],([t,,c])=>hit(t,'kick',LOUD[c]*(feel==='second'?.72:.68)));
+    on(g.snare[k],([t,,c])=>{if(c==='R')roll(t,t+3,.62);else if(c!=='g')hit(t,'snare',LOUD[c]*(feel==='funk'?1.05:feel==='second'?.7:.66));else if(rnd()<.85)hit(t,'ghost',.3+.06*energy+rnd()*.1)});
+    if(g.hat){on(g.hat[k],([t,,c])=>hit(t,c==='o'?'open':'closed',LOUD[c]*(t%3?.85:1)));if(feel==='funk'&&energy===2)for(let t=.75;t<from;t+=1.5)hit(t,'closed',.4)}
+    if(feel==='second'){
+      hit(3,'pedal',.7);if(!f)hit(9,'pedal',.7);
+      if(k&&!f&&energy){hit(9,'sizzle',.32+.08*energy)}                       // the big four: everything leans on beat 4 of the second bar
+      if(energy===2)on('x.xx.xx.',([t])=>hit(t,'cowbell',.5));
+      if(f){roll(6,12,.8);hit(6,'kick',.6);hit(9,'kick',.75)}
+    }else if(feel==='afrobeat'){
+      grid(STICKS).forEach(([t])=>hit(t,'clave',.5)); for(let t=0;t<12;t+=energy?.75:1.5)hit(t,'shaker',t%3?t%1.5?.4:.6:.85);
+      if(energy)on(HANDS[k],([t,,c])=>hit(t,{h:'heel',s:'slap',c:'conga',t:'tumba'}[c],c==='h'?.4:.7));
+      if(energy===2)[0,3,6,9].forEach(t=>hit(t,'cowbell',.55));
+      if(f)[[6,'snare',.55],[6.75,'ghost',.5],[7.5,'tomh',.6],[8.25,'snare',.6],[9,'toml',.7],[9.75,'tomh',.6],[10.5,'snare',.7],[10.5,'kick',.6]].forEach(x=>d.push(x));
+    }else if(f)pickOne([[[6,'snare',.6],[6.75,'ghost',.5],[7.5,'snare',.65],[9,'snare',.75],[9.75,'tomh',.6],[10.5,'toml',.7],[11.25,'kick',.6]],[[6,'kick',.6],[7.5,'snare',.65],[8.25,'snare',.6],[9,'tomh',.7],[9.75,'toml',.65],[10.5,'snare',.75],[11.25,'snare',.8]]]).forEach(x=>d.push(x));
+    if(f)mem.crash=true; if(crash)hit(0,'sizzle',.55);
     return d;
   }
   if(crash)hit(0,'sizzle',feel==='ballad'?.35:.55);
@@ -595,10 +655,11 @@ function compBar(o,mem){
   const parts=barBeat?[]:split?[[0,len*3,true],[len*3,bpb*3,true]]:beat===0&&mem.last!==ch.root+ch.q?[[0,bpb*3,len<=bpb]]:[];
   // a hit just before a change belongs to the next chord, and a first chord already played early counts as heard
   const early=(t,to)=>t%3>=1.5&&t>=to-3, heard=(p,[a,b,ends],k)=>(k===0&&!!mem.early)||p.some(([t])=>t>=a&&t<b&&!(ends&&early(t,b))||k>0&&t<a&&early(t,a)), whole=p=>parts.every((x,k)=>heard(p,x,k));
-  const fit=p=>STRAIGHT[feel]?p.map(([t,l,v])=>[t%3===2?t-.5:t,l,v]):p, two=feel==='two'?Math.max(0,energy-1):energy;
+  const fit=p=>STRAIGHT[feel]?p.map(([t,l,v])=>[t%3===2?t-2+STRAIGHT[feel]:t,l,v]):p, two=feel==='two'?Math.max(0,energy-1):energy;
   let p;
   if(comp==='charleston')p=fit(CH); else if(comp==='push')p=bpb===3?[[5,1.5,.85],[8,4,.95]]:fit(PU);
   else if(feel==='bossa')p=BOSSA[energy][bar%2]; else if(feel==='afro')p=MONTUNO[energy?1:0][bar%2];
+  else if(GROOVE[feel])p=grid(groove(feel,energy,bar).piano[bar%2],feel).map(([t,l,c])=>[t,l,LOUD[c]]);
   else{
     const all=split?(feel==='ballad'||feel==='shuffle'||feel==='waltz'?SPLIT[feel]:SPLIT.swing[two]):feel==='ballad'?BALLAD:feel==='waltz'?WALTZ[energy]:feel==='shuffle'?SHUF:PHRASES[two];
     const good=all.filter(whole), fresh=good.filter(x=>x!==mem.lastComp); p=mem.lastComp=pickOne(fresh.length?fresh:good.length?good:all);
@@ -609,7 +670,7 @@ function compBar(o,mem){
 }
 // Everything the band plays on one beat. mem remembers voicings, the bass line and this bar's phrases.
 function beatEvents(o,mem){
-  const {ch,next,beat,len,barBeat,stage,comp,feel,energy,bpb}=o, ev=[], full=stage===4, base=barBeat*3, sus=feel==='afro'?.15:feel==='bossa'?.6:1;
+  const {ch,next,beat,len,barBeat,stage,comp,feel,energy,bpb}=o, ev=[], full=stage===4, base=barBeat*3, sus={afro:.15,bossa:.6,funk:.15,second:.4,afrobeat:.12}[feel]??1;
   if(barBeat===0||!mem.comp){mem.comp=compBar(o,mem);mem.drums=drumBar(o,mem)}
   if(beat===0||!mem.v){
     const again=full&&mem.v&&mem.last===ch.root+ch.q&&rnd()<.5; mem.last=ch.root+ch.q;       // same chord again: sometimes move to another inversion
@@ -621,7 +682,7 @@ function beatEvents(o,mem){
       if(Math.floor(tk/3)!==barBeat||(tk===0&&mem.early))continue;      // skip a downbeat that was already played early
       let n=mem.v; const up=tk%3>=1.5; if(o.close&&up&&beat===len-1)continue;      // don't jump the gun on the last chord
       if(beat===len-1&&up)n=mem.push=voice(next,mem.v);                  // an upbeat before a change takes the next chord
-      else if(energy&&beat>0&&len>2&&feel!=='afro'&&rnd()<.15*energy)n=mem.v=voice(ch,mem.v.map(m=>m+pickOne([-4,4])));   // answer with another inversion
+      else if(energy&&beat>0&&len>2&&!['afro','funk','afrobeat'].includes(feel)&&rnd()<.15*energy)n=mem.v=voice(ch,mem.v.map(m=>m+pickOne([-4,4])));   // answer with another inversion
       if(feel==='afro'&&energy&&tk%3&&tk<10&&n===mem.v)n=[n[0],n[n.length-1]];   // montuno: full chords answered by the outer notes
       ev.push({i:'piano',n,tick:tk%3,dur,vel,sus});
       if(up&&tk>=bpb*3-2&&energy&&(feel==='swing'||feel==='waltz')&&rnd()<.5)ev.push({i:'kick',tick:tk%3,vel:.55});
@@ -630,7 +691,7 @@ function beatEvents(o,mem){
   }
   if(stage>=2){
     const bf=feel==='ballad'||(o.low&&feel==='swing')?'two':feel;           // a building chorus starts in two, then walks
-    if(beat===0||!mem.line||mem.lf!==bf){mem.line=bassPart(ch,next,len,bf,energy,mem);mem.lf=bf}
+    if(beat===0||!mem.line||mem.lf!==bf){mem.line=bassPart(ch,next,len,bf,energy,mem,o.bar,barBeat);mem.lf=bf}
     mem.line.filter(x=>x.beat===beat).forEach(x=>ev.push({i:'bass',n:[x.n],tick:x.tick,dur:x.dur,vel:x.vel}));
   }
   if(stage===3){const two=bpb===3?barBeat===1:barBeat%2;ev.push({i:'ride',tick:0,vel:two?.95:.75});if(two)ev.push({i:'pedal',tick:0,vel:.8})}
@@ -639,6 +700,7 @@ function beatEvents(o,mem){
   return ev;
 }
 /* The ending: the last bar slows by this much (feel by feel), then everyone lands on the home chord together. */
+const HIT={afro:1,funk:1,afrobeat:1};   // these feels end on one short hit
 const SLOW={ballad:.4,waltz:.12,two:.1,bossa:.08};
 // The home chord of a chart: its own I chord if it has one, dressed for a last chord
 function homeChord(p,dir,key,tier){
@@ -646,13 +708,13 @@ function homeChord(p,dir,key,tier){
   return {root:key,bass:key,q:{maj:['maj7','6/9','maj7#11'],dom:['7','13','7#9'],min:['m7','m6','m(maj7)']}[kind][tier]};
 }
 function endingEvents({ch,stage,feel,brushes,beat},mem){
-  const T=s=>s*3/beat, hit=feel==='afro', soft=feel==='ballad', ev=[]; let v=triad(ch);       // T turns seconds into ticks
+  const T=s=>s*3/beat, hit=HIT[feel], soft=feel==='ballad', ev=[]; let v=triad(ch);       // T turns seconds into ticks
   if(stage){const iv=Q[ch.q][2];let lo=50;while(mod(lo)!==mod(ch.root+iv[0]))lo++;v=iv.map(i=>lo+i-iv[0]);          // wide and open: 3rd, 7th or 6th, then the color note
     const top=v[v.length-1];let m=top+3;while(mod(m)!==mod(ch.root+7))m++;if(m<=77)v=[...v,m]}                 // and a 5th on top where it fits
   mem.v=v; ev.push({i:stage?'piano':'organ',n:v,tick:0,dur:T(hit?.25:2.6),vel:soft?.62:hit?.95:.8,sus:hit?.1:1,roll:hit?0:soft?.085:.028});
   if(stage>=2){let m=28;while(mod(m)!==ch.bass)m++;ev.push({i:'bass',n:[m],tick:0,dur:T(hit?.4:3),vel:soft?.85:.97})}
   if(stage===3)ev.push({i:'ride',tick:0,vel:.9});
-  if(stage===4)(hit?[['sizzle',.6],['kick',.9],['conga',1],['tumba',1],['cowbell',.8]]:soft?[[brushes?'bride':'sizzle',.45],['kick',.3]]:[['sizzle',.75],['kick',.7],[brushes?'brush':'snare',.45]]).forEach(([i,vel])=>ev.push({i,tick:0,vel}));
+  if(stage===4)(hit?[['sizzle',.6],['kick',.9],...(feel==='funk'?[['snare',.8]]:[['conga',1],['tumba',1],['cowbell',.8]])]:soft?[[brushes?'bride':'sizzle',.45],['kick',.3]]:[['sizzle',.75],['kick',.7],[brushes?'brush':'snare',.45]]).forEach(([i,vel])=>ev.push({i,tick:0,vel}));
   return ev;
 }
 // Where a tick falls inside the beat (0 to 1). Swung upbeats straighten a little as the tempo rises, as real drummers do.
@@ -740,6 +802,10 @@ class Band{
     const L=this.live.hits=(this.live.hits||[]).filter(h=>h.end>this.ctx.currentTime);L.push(v);
   }
   drum(i,t,vel){
+    if(i==='shaker'){this.hit(t,.1*vel,'bandpass',6500,.8,.022,this.drums);return}
+    if(i==='open'&&this.opt.kit==='rec'&&JR.buf.sizzle){       // an open hi-hat: the sizzle cymbal, thinned out and choked
+      const z=this.turn('sizzle',JR.buf.sizzle),s=this.ctx.createBufferSource(),g=this.ctx.createGain(),hp=this.ctx.createBiquadFilter();hp.type='highpass';hp.frequency.value=5500;
+      g.gain.setValueAtTime(1.6*vel,t);g.gain.setTargetAtTime(0,t+.07,.035);s.buffer=z.b;s.connect(hp);hp.connect(g);g.connect(this.drums);s.start(t,z.o);s.stop(t+.35);this.track(s,t,.35);return}
     const set=this.opt.kit==='rec'&&JR.buf[i];
     if(set){const half=set.length/2, z=(i==='ride'||i==='closed'||i==='kick'||i==='brush'||i==='conga')&&set.length>3?this.turn(i+(vel>.8),vel>.8?set.slice(half):set.slice(0,half)):this.turn(i,set);
       const s=this.ctx.createBufferSource(),g=this.ctx.createGain(),lp=this.ctx.createBiquadFilter();lp.type='lowpass';lp.frequency.value=4500+vel*13000;   // softer hits are darker
@@ -828,7 +894,7 @@ function scheduleBeat(){
 function finale(len){
   const p=pat(),k=keyAt(pos.at),ch=homeChord(p,S.dir,k,S.tier),brushes=S.hands==='brushes'||(S.hands==='auto'&&S.feel==='ballad');
   const ev=endingEvents({ch,stage:S.stage,feel:S.feel,brushes,beat:len},mem); ev.forEach(e=>band.play(e,T,len,S.bpm,S.stage===4?1:0));
-  queue.push({t:T,beat:0,at:pos.at,c:chords(k).findIndex(c=>c.root===ch.root),v:mem.v,low:ev.find(e=>e.i==='bass')?.n[0],where:'Last chord'},{t:T+(S.feel==='afro'?1.8:5.5),done:true});
+  queue.push({t:T,beat:0,at:pos.at,c:chords(k).findIndex(c=>c.root===ch.root),v:mem.v,low:ev.find(e=>e.i==='bass')?.n[0],where:'Last chord'},{t:T+(HIT[S.feel]?1.8:5.5),done:true});
   T=Infinity;
 }
 function pump(){if(!playing)return;if(T<ctx.currentTime-.3)T=ctx.currentTime+.05;while(T<ctx.currentTime+.18)scheduleBeat()}

@@ -31,7 +31,7 @@ Stay in one key, or let the band move through all twelve by 4ths, half steps, wh
 
 A BAND THAT LISTENS TO THE FORM
 - Recorded grand piano, Rhodes, double bass and drums, with sticks or brushes
-- Swing, two-feel, ballad, jazz waltz, shuffle, bossa and Afro-Cuban
+- Swing, two-feel, ballad, jazz waltz, shuffle, bossa, Afro-Cuban, funk, second line and Afrobeat
 - Walking bass lines made up on the spot
 - Fills into new sections, choruses that build, and real endings
 
