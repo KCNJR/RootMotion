@@ -63,7 +63,7 @@ Beat 1 is the root (F1 to B2), except in Afro-Cuban, where the root arrives earl
 *Changed from the iOS spec.* The old rule was "typically +4 and +7" under every chord, which put a major 3rd under minor chords.
 
 ### Drums
-Each bar picks its own ride pattern and snare comments. Feathered kick in swing, cross-stick clave in bossa. Afro-Cuban is in 2-3 son clave with cascara and conga tumbao. Funk has a hard backbeat with ghost notes and sixteenth-note kicks. Second line is a parade beat: clave accents and press rolls on the snare, the "big four" on beat 4 of every second bar, and upbeats between straight and swung. Afrobeat follows a two-bar grid Kevin supplied in the style of Tony Allen: two-bar stick pattern, eighth-note shekere, sixteenth-note hi-hat that opens on every upbeat, ghosted snare and syncopated kick, at 114 BPM with 55% swing. Sticks and open hi-hat sit 5 ms early, backbeats 8 ms late. Driving adds light congas. Like bossa and Afro-Cuban, these three always use sticks. Brush parts keep a stir going under snare taps. A fill leads into each new key, answered by a sizzle cymbal. Laid back has no fills. With Build on, fills also mark each 8-bar section.
+Each bar picks its own ride pattern and snare comments. Feathered kick in swing, cross-stick clave in bossa. Afro-Cuban is in 2-3 son clave with cascara and conga tumbao. Funk has a hard backbeat with ghost notes and sixteenth-note kicks. Second line is a parade beat: clave accents and press rolls on the snare, the "big four" on beat 4 of every second bar, and upbeats between straight and swung. Afrobeat is one repeated bar from Kevin's own description of Tony Allen's part on "Opposite People": eighth-note hi-hat with the 4th, 5th and 6th open; kick on the first two sixteenths of every beat; snare on the 4th sixteenth of beat 1, the 3rd and 4th of beat 2 and the "and" of 3; low tom on the "and" of 4. Driving adds shekere. 105 BPM, straight. Like bossa and Afro-Cuban, these three always use sticks. Brush parts keep a stir going under snare taps. A fill leads into each new key, answered by a sizzle cymbal. Laid back has no fills. With Build on, fills also mark each 8-bar section.
 
 ### Piano
 Phrases are drawn from a set for each energy level, never the same one twice in a row. An upbeat just before a chord change plays the next chord, and the following downbeat is left out.
@@ -119,6 +119,7 @@ The app is in labeled sections: 1 Patterns, 2 Harmony, 3 Rhythm, 4 Sound, 5 Tran
 | **V8.1** | Jan 1, 2027 | Three feels added: funk, second line, Afrobeat |
 | **V8.2** | Jan 1, 2027 | First build in Xcode 27.3. Own font for flats and sharps, sound starts off the main thread |
 | **V8.3** | Jan 1, 2027 | Every pattern’s theory and tune list checked and rewritten. Four patterns added: ii-V chains, II7 and the bridge to IV, iii-VI and Dameron turnarounds, minor lines. New Afrobeat groove |
+| **V8.4** | Jan 1, 2027 | Afrobeat rebuilt from Kevin's description of the original drum part |
 
 ### V6.1 Rhodes fix
 - The recording numbers its layers from hardest (1) to softest (5). V5 and V6 had them reversed, so gentle playing triggered a barky, Wurlitzer-like strike. V6.2 plays 4 for soft notes and 3 for louder ones.

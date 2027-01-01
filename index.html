@@ -540,7 +540,7 @@ function bassPart(ch,next,len,feel,energy,mem,bar=0,at=0){
 /* Twelve triplet ticks to a bar, three to a beat. Each hit is [tick, length in ticks, loudness].
    Tick 2 of a beat is the swung upbeat, tick 1.5 is a straight upbeat (bossa). */
 // feel: [name, a good starting tempo]
-const FEELS={swing:['Swing',120],two:['Two-feel',100],ballad:['Ballad',66],waltz:['Jazz waltz',138],shuffle:['Shuffle',112],bossa:['Bossa',126],afro:['Afro-Cuban',176],funk:['Funk',100],second:['Second line',184],afrobeat:['Afrobeat',114]};
+const FEELS={swing:['Swing',120],two:['Two-feel',100],ballad:['Ballad',66],waltz:['Jazz waltz',138],shuffle:['Shuffle',112],bossa:['Bossa',126],afro:['Afro-Cuban',176],funk:['Funk',100],second:['Second line',184],afrobeat:['Afrobeat',105]};
 const barLen=f=>f==='waltz'?3:4, STRAIGHT={bossa:1.5,afro:1.5,funk:1.5,afrobeat:1.5,second:1.74};   // where the upbeat sits. Second line falls between straight and swung
 const CH=[[0,4.2,.8],[5,1.5,.95]], PU=[[5,1.5,.85],[11,4,.95]];
 const PHRASES=[ // by energy
@@ -579,13 +579,17 @@ const GROOVE={
   {kick:['X..xx...','X..x..X.'],snare:['XggXggXg','ggXgXgR-'],bass:['r--t--f-','r--t--f-'],piano:['X-.X..X.','..X.X..X']},
   {kick:['X...x..x','X..x..X.'],snare:['gXgXggXg','gXggXgR-'],bass:['r--t--f-','r-f-o-a-'],piano:['.xX..X-.','..X..X-.']},
   {kick:['X..x..x.','X...x.X.'],snare:['XgXggXgg','gXgXgXR-'],bass:['r--r--f-','r--f-sfa'],piano:['XxxX.xX.','.xX.Xx.X']}],
- // After Tony Allen with Fela Kuti. Drums are the same at every energy, only louder or softer
- afrobeat:[0,1].map(busy=>({kick:['X..x ..X. x... .x..','X... ..X. x.X. ....'],snare:['..g. X.gg ..g. X..g','..g. X..g .g.. X.g.'],hat:['xxox xxox xxox xxox','xxox xxox xxox xxox'],
-   sticks:['x..x ..x. ..x. x...','..x. .x.. x..x ..x.'],hands:['.... ..s. .... c.t.','.... ..s. ..cc ....'],
-   bass:busy?['r..r ..o. s... .r..','r... ..o. s.f. ..a.']:['r-.. ..r. f-.. ....','r-.. ..r. s-f- ....'],piano:busy?['..X. .x.. ...X ..x.','..X. .x.. x..X ..X.']:['..X. .... ...x ....','..X. .... x... ..x.']}))};
+ // One bar, after Tony Allen on Fela Kuti's "Opposite People", as Kevin hears it. The drum part never varies. L is the low tom
+ afrobeat:[0,1].map(busy=>{const two=x=>[x,x];return {
+   hat:  two('x-x- x-o- o-o- x-x-'),
+   snare:two('...x ..xx ..X. ....'),
+   kick: two('Xx.. Xx.. Xx.. Xx..'),
+   tom:  two('.... .... .... ..L-'),
+   bass:busy?['r..r ..f. r... s.f.','r..r ..f. r... f.a.']:['r--. ..f. r-.. ....','r--. ..f. r-.. f-a-'],
+   piano:busy?['..X. ..x. ..X. ..x.','..X. ..x. ..X. ..X.']:['..X. .... ..X. ....','..X. .... ..X. ....']}})};
 const groove=(feel,energy,bar)=>{const g=GROOVE[feel];return energy?g[1+(bar>>3)%(g.length-1)]:g[0]};
-// A grid as [tick, length, symbol]. Every other step can sit late: a lot for second line, a little (55% swing) for afrobeat
-const LATE={second:STRAIGHT.second-1.5,afrobeat:.075};
+// A grid as [tick, length, symbol]. Every other step can sit late: that is how second line gets its lilt
+const LATE={second:STRAIGHT.second-1.5};
 const grid=(s,feel)=>{s=s.replace(/ /g,'');const u=12/s.length,out=[];for(let i=0;i<s.length;i++)if(!'.-'.includes(s[i])){let n=1;while(s[i+n]==='-')n++;out.push([i*u+(i%2&&LATE[feel]||0),n*u-.1,s[i]])}return out};
 const LOUD={X:.95,x:.75,g:.38,o:.7};
 // Phrases for a bar with two chords: every one of these plays both. A hit on tick 5 is the second chord, pushed early
@@ -628,15 +632,14 @@ function drumBar({feel,energy,bar,fill,brushes,bpb},mem){
   }
   if(GROOVE[feel]){
     const g=groove(feel,energy,bar), k=bar%2, f=fill&&energy, from=f?6:12, on=(row,fn)=>grid(row,feel).filter(([t])=>t<from).forEach(fn);
-    if(feel==='afrobeat'){            // the last number is milliseconds ahead of (-) or behind the beat
+    if(feel==='afrobeat'){            // the last number is milliseconds late, here none
       const lift=[.88,.96,1.04][energy];
-      on(g.kick[k],([t,,c])=>hit(t,'kick',(c==='X'?.68:.5)*lift,0));
-      on(g.snare[k],([t,,c])=>c==='X'?hit(t,'snare',.92*lift,8):hit(t,'ghost',.33+rnd()*.07,2));
-      on(g.hat[k],([t,,c])=>c==='o'?hit(t,'open',.72*lift,-5):hit(t,'closed',(.66+rnd()*.08)*lift,0));
-      grid(g.sticks[k],feel).forEach(([t])=>hit(t,'clave',.85*lift,-5));
-      for(let t=0;t<12;t+=1.5)hit(t,'shaker',t%3?.95:.6,0);
-      if(energy===2)on(g.hands[k],([t,,c])=>hit(t,{s:'slap',c:'conga',t:'tumba'}[c],.55,0));
-      if(f){grid('.... .... X.gX g.XX',feel).forEach(([t,,c],n)=>hit(t,c==='g'?'ghost':['snare','snare','tomh','tomh','toml','toml','snare'][n],c==='g'?.45:.68,2));hit(9,'kick',.6,0);mem.crash=true}
+      on(g.hat[k],([t,,c])=>hit(t,c==='o'?'open':'closed',(c==='o'?.7:t%3?.66:.78)*lift,0));
+      on(g.snare[k],([t,,c])=>hit(t,'snare',(c==='X'?.94:.84)*lift,0));
+      on(g.kick[k],([t,,c])=>hit(t,'kick',(c==='X'?.66:.58)*lift,0));
+      on(g.tom[k],([t])=>hit(t,'toml',.85*lift,0));
+      if(energy===2)for(let t=0;t<12;t+=1.5)hit(t,'shaker',t%3?.9:.6,0);      // shekere, only when driving
+      if(f){[[6,'snare',.8],[6.75,'snare',.65],[7.5,'tomh',.75],[9,'snare',.8],[9.75,'tomh',.7],[10.5,'toml',.85],[6,'kick',.6],[6.75,'kick',.5],[9,'kick',.6],[9.75,'kick',.5]].forEach(([t,i,v])=>hit(t,i,v*lift,0));mem.crash=true}
       if(crash)hit(0,'sizzle',.5,0);
       return d;
     }
@@ -843,7 +846,7 @@ class Band{
     if(i==='shaker'){this.hit(t,.13*vel,'bandpass',6500,.8,.03,this.drums);return}
     if(i==='open'&&this.opt.kit==='rec'&&JR.buf.sizzle){       // an open hi-hat: the sizzle cymbal, thinned out and choked
       const z=this.turn('sizzle',JR.buf.sizzle),s=this.ctx.createBufferSource(),g=this.ctx.createGain(),hp=this.ctx.createBiquadFilter();hp.type='highpass';hp.frequency.value=5500;
-      g.gain.setValueAtTime(1.6*vel,t);g.gain.setTargetAtTime(0,t+Math.min(.16,choke*.8),.014);s.buffer=z.b;s.connect(hp);hp.connect(g);g.connect(this.drums);s.start(t,z.o);s.stop(t+.35);this.track(s,t,.35);return}
+      g.gain.setValueAtTime(1.6*vel,t);g.gain.setTargetAtTime(0,t+Math.min(.4,choke*.85),.014);s.buffer=z.b;s.connect(hp);hp.connect(g);g.connect(this.drums);s.start(t,z.o);s.stop(t+.35);this.track(s,t,.35);return}
     const set=this.opt.kit==='rec'&&JR.buf[i];
     if(set){const half=set.length/2, z=(i==='ride'||i==='closed'||i==='kick'||i==='brush'||i==='conga')&&set.length>3?this.turn(i+(vel>.8),vel>.8?set.slice(half):set.slice(0,half)):this.turn(i,set);
       const s=this.ctx.createBufferSource(),g=this.ctx.createGain(),lp=this.ctx.createBiquadFilter();lp.type='lowpass';lp.frequency.value=4500+vel*13000;   // softer hits are darker
@@ -863,7 +866,7 @@ class Band{
     if(ev.i==='piano'||ev.i==='organ'){at+=j(3,14);const pd=(ev.sus??1)*(this.opt.sus??55)/100;this.cut('chord',at,.05+.3*pd);this.live.chord=ev.n.map((m,k)=>this[ev.i](m,at+j(0,7)+human*k*.002+k*(ev.roll||0),dur,Math.min(1,ev.vel*(1+human*(rnd()-.5)*.14)),ev.sus))}
     else if(ev.i==='bass'){at+=j(-2,6);this.cut('low',at,.05);this.live.low=ev.n.map(m=>this.upright(m,at,dur,ev.vel*(1+human*(rnd()-.5)*.1)))}
     else if(ev.i==='stir')this.stir(at,dur,ev.vel);
-    else this.drum(ev.i,at+(ev.ms!=null?human*ev.ms/1000+j(-2,2):ev.i==='ride'?j(0,4):j(0,8)),ev.vel,beat/4);
+    else this.drum(ev.i,at+(ev.ms!=null?human*ev.ms/1000+j(-2,2):ev.i==='ride'?j(0,4):j(0,8)),ev.vel,ev.ms!=null?beat/2:beat/4);
   }
   silence(t){for(const g of ['chord','low','hits'])this.cut(g,t)}
 }
@@ -884,7 +887,7 @@ function makeOrder(start,cycle){
 const S={...DEF,tempo:{}};try{Object.assign(S,JSON.parse(localStorage.getItem(STORE))||{})}catch(e){}
 if(!PATTERNS.some(p=>p.id===S.pattern))S.pattern=DEF.pattern;
 if(!S.tempo||typeof S.tempo!=='object')S.tempo={};
-if(S.tempo.afrobeat===108)delete S.tempo.afrobeat; if(S.feel==='afrobeat'&&S.bpm===108)S.bpm=114;   // the groove was rewritten at 114
+if([108,114].includes(S.tempo.afrobeat))delete S.tempo.afrobeat; if(S.feel==='afrobeat'&&[108,114].includes(S.bpm))S.bpm=105;   // earlier versions of this groove started at other tempos
 if(S.sound==='bell')S.sound='rhodes';   // the two Rhodes choices became one
 for(const [k,o] of [['cycle',CYCLES],['comp',COMP],['feel',FEELS],['sound',SOUNDS]])if(!o[S[k]])S[k]=DEF[k];
 if(!Array.isArray(S.order)||S.order.length!==12)S.order=makeOrder(0,S.cycle);
