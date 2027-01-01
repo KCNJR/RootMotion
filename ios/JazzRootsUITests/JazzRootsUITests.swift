@@ -14,7 +14,8 @@ final class JazzRootsUITests: XCTestCase {
         XCTAssertTrue(play.waitForExistence(timeout: 30), "The player didn't load")
         play.tap()
         XCTAssertTrue(app.webViews.buttons["Stop"].waitForExistence(timeout: 10), "The band didn't start")
-        XCTAssertTrue(app.webViews.buttons["End"].exists)
+        // End switches on and off, so the phone lists it as a switch rather than a button
+        XCTAssertTrue(app.webViews.descendants(matching: .any)["End"].waitForExistence(timeout: 5), "No End button")
         Thread.sleep(forTimeInterval: 4)
         app.webViews.buttons["Stop"].tap()
         XCTAssertTrue(play.waitForExistence(timeout: 10), "The band didn't stop")

@@ -117,6 +117,7 @@ The app is in labeled sections: 1 Patterns, 2 Harmony, 3 Rhythm, 4 Sound, 5 Tran
 | **V7.2 web** | Dec 31, 2026 | Piano never skips a chord, including bars with two |
 | **V8** | Jan 1, 2027 | Native iPhone project in `ios/`. Fonts are bundled, so nothing loads from outside |
 | **V8.1** | Jan 1, 2027 | Three feels added: funk, second line, Afrobeat |
+| **V8.2** | Jan 1, 2027 | First build in Xcode 27.3. Own font for flats and sharps, sound starts off the main thread |
 
 ### V6.1 Rhodes fix
 - The recording numbers its layers from hardest (1) to softest (5). V5 and V6 had them reversed, so gentle playing triggered a barky, Wurlitzer-like strike. V6.2 plays 4 for soft notes and 3 for louder ones.

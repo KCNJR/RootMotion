@@ -57,15 +57,20 @@ final class PlayerCoordinator: NSObject, WKNavigationDelegate, WKScriptMessageHa
     // MARK: Sound
 
     /// The playback category lets the band be heard with the silent switch on.
+    /// Starting the session can take a moment, so it happens away from the main thread.
     private func startAudioSession() {
-        let session = AVAudioSession.sharedInstance()
-        do {
-            try session.setCategory(.playback, mode: .default)
-            try session.setActive(true)
-        } catch {
-            print("Audio session: \(error.localizedDescription)")
+        Self.audioQueue.async {
+            let session = AVAudioSession.sharedInstance()
+            do {
+                try session.setCategory(.playback, mode: .default)
+                try session.setActive(true)
+            } catch {
+                print("Audio session: \(error.localizedDescription)")
+            }
         }
     }
+
+    private static let audioQueue = DispatchQueue(label: "com.kevinnortness.jazzroots.audio")
 
     private func watchForInterruptions() {
         // A phone call, an alarm or another app taking over the sound
