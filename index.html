@@ -581,7 +581,7 @@ const GROOVE={
   {kick:['X..x..x.','X...x.X.'],snare:['XgXggXgg','gXgXgXR-'],bass:['r--r--f-','r--f-sfa'],piano:['XxxX.xX.','.xX.Xx.X']}],
  // One bar, after Tony Allen on Fela Kuti's "Opposite People", as Kevin hears it. The drum part never varies. L is the low tom
  afrobeat:[0,1].map(busy=>{const two=x=>[x,x];return {
-   hat:  two('x-x- x-o- o-o- x-x-'),
+   hat:  two('x-x- x-x- x-x- x-x-'),
    snare:two('...x ..xx ..X. ....'),
    kick: two('Xx.. Xx.. Xx.. Xx..'),
    tom:  two('.... .... .... ..L-'),
@@ -634,7 +634,7 @@ function drumBar({feel,energy,bar,fill,brushes,bpb},mem){
     const g=groove(feel,energy,bar), k=bar%2, f=fill&&energy, from=f?6:12, on=(row,fn)=>grid(row,feel).filter(([t])=>t<from).forEach(fn);
     if(feel==='afrobeat'){            // the last number is milliseconds late, here none
       const lift=[.88,.96,1.04][energy];
-      on(g.hat[k],([t,,c])=>hit(t,c==='o'?'open':'closed',(c==='o'?.7:t%3?.66:.78)*lift,0));
+      on(g.hat[k],([t])=>hit(t,'closed',.72*lift,0));
       on(g.snare[k],([t,,c])=>hit(t,'snare',(c==='X'?.94:.84)*lift,0));
       on(g.kick[k],([t,,c])=>hit(t,'kick',(c==='X'?.66:.58)*lift,0));
       on(g.tom[k],([t])=>hit(t,'toml',.85*lift,0));
